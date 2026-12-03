@@ -99,3 +99,19 @@ Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8000/papers/analyze' `
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
+
+## Прогон проверочного набора
+
+Запустите приложение и выполните команду из корня репозитория.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/evaluate.py `
+    --dataset examples/error-analysis.json `
+    --output results/iteration-01.csv
+```
+
+Скрипт загружает запросы из `cases[].request`. Можно также передать JSON со списком тел запросов. Каждый пример отправляется в `POST /papers/analyze` по порядку. В CSV одна строка на пример и два столбца. В «запросе» сохранено отправленное тело, в «результате» — HTTP-код и тело ответа. При сбое связи в результате указывается тип ошибки и `status_code: null`.
+
+После изменения системы повторите прогон на том же наборе с новым именем таблицы, например `results/iteration-02.csv`. Сопоставьте ответы по одинаковым запросам и проверьте проблемные примеры по критериям качества. Параметр `--url` задаёт адрес API для выбранной версии. [Таблица контрольного прогона](examples/iteration-results.csv) · [Критерии оценки](CRITERIA.md)
+
+Контрольный прогон дал 17 строк, из них 12 с кодом `200` и 5 с ошибкой `502 unverified_quote`.
