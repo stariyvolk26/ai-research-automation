@@ -1,0 +1,1830 @@
+{
+  "application_commit": "0c80c1aa7d4b69792ac9122a5556f3ef58cd2798",
+  "settings": {
+    "ollama_version": "0.40.18",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "temperature": 0,
+    "seed": 42,
+    "top_p": 1.0,
+    "endpoint": "POST /papers/analyze",
+    "max_tokens": 1024,
+    "context_length": 8192,
+    "gpu": "NVIDIA GeForce GTX 1070"
+  },
+  "experiment": {
+    "baseline": "Исходная инструкция модели из app/llm.py.",
+    "variant_appended_instruction": "Для каждого finding сначала выбери законченное предложение аннотации, подтверждающее вывод полностью. В quote перенеси его от первого до последнего символа: сохрани регистр букв, знаки препинания, пробелы и переносы строк. Если вывод требует двух соседних предложений, скопируй их одним непрерывным фрагментом. После выбора цитаты напиши summary на языке исследовательского вопроса, сохранив сроки, числа и смысл из цитаты.",
+    "review": "Один проход на пару в каждом варианте. Ручная сверка содержания с эталоном. Оценки содержания применимы к выданным карточкам. Отложенная группа — C."
+  },
+  "category_names": {
+    "coverage": "Неполное извлечение",
+    "faithfulness": "Фактическое искажение или добавление",
+    "language": "Нарушение языка ответа",
+    "literal_quote": "Недословная цитата",
+    "relevance": "Неверная релевантность",
+    "null_encoding": "Строка null вместо значения null",
+    "result_status": "Гипотеза в результатах",
+    "truncation": "Обрыв генерации"
+  },
+  "totals": {
+    "baseline": {
+      "requests": 17,
+      "http_200": 12,
+      "useful_card": 5,
+      "unverified_quote": 5,
+      "invalid_llm_response": 0,
+      "accurate_facts": 11,
+      "full_extraction": 5,
+      "correct_relevance": 10,
+      "quotes_applicable": 11,
+      "quotes_support_summary": 10,
+      "holdout_http_200": 2,
+      "holdout_useful_card": 0
+    },
+    "variant": {
+      "requests": 17,
+      "http_200": 12,
+      "useful_card": 2,
+      "unverified_quote": 4,
+      "invalid_llm_response": 1,
+      "accurate_facts": 8,
+      "full_extraction": 3,
+      "correct_relevance": 9,
+      "quotes_applicable": 11,
+      "quotes_support_summary": 4,
+      "holdout_http_200": 3,
+      "holdout_useful_card": 0
+    }
+  },
+  "error_categories_by_group": {
+    "baseline": {
+      "A": [
+        "coverage",
+        "language",
+        "null_encoding",
+        "relevance"
+      ],
+      "B": [
+        "faithfulness",
+        "language",
+        "literal_quote",
+        "result_status"
+      ],
+      "C": [
+        "coverage",
+        "faithfulness",
+        "literal_quote",
+        "relevance"
+      ]
+    },
+    "variant": {
+      "A": [
+        "coverage",
+        "faithfulness",
+        "language",
+        "literal_quote",
+        "null_encoding",
+        "relevance"
+      ],
+      "B": [
+        "coverage",
+        "faithfulness",
+        "language",
+        "literal_quote",
+        "result_status"
+      ],
+      "C": [
+        "coverage",
+        "faithfulness",
+        "literal_quote",
+        "relevance",
+        "truncation"
+      ]
+    }
+  },
+  "error_counts": {
+    "baseline": {
+      "relevance": 3,
+      "coverage": 5,
+      "language": 2,
+      "null_encoding": 1,
+      "literal_quote": 5,
+      "faithfulness": 2,
+      "result_status": 1
+    },
+    "variant": {
+      "faithfulness": 6,
+      "relevance": 3,
+      "coverage": 7,
+      "language": 2,
+      "null_encoding": 1,
+      "literal_quote": 4,
+      "result_status": 1,
+      "truncation": 1
+    }
+  },
+  "cases": [
+    {
+      "id": "A1",
+      "title": "Аннотация с методом",
+      "request": {
+        "research_question": "Помогает ли интервальное повторение запоминать термины?",
+        "abstract": "Цель исследования — оценить влияние интервального повторения на запоминание терминов. В эксперименте 60 студентов случайным образом разделили на две группы: интервального и обычного повторения. Через неделю группа интервального повторения вспомнила больше терминов.",
+        "temperature": 0
+      },
+      "reference": {
+        "relevance": "high",
+        "objective": "Оценить влияние интервального повторения на запоминание терминов.",
+        "method": "60 студентов случайно распределили между интервальным и обычным повторением.",
+        "findings": [
+          "Через неделю группа интервального повторения вспомнила больше терминов."
+        ]
+      },
+      "runs": {
+        "baseline": {
+          "seconds": 7.391,
+          "http_status": 200,
+          "body": {
+            "objective": "Оценить влияние интервального повторения на запоминание терминов.",
+            "method": "Случайное деление 60 студентов на две группы: интервального и обычного повторения.",
+            "findings": [
+              {
+                "summary": "Через неделю группа интервального повторения вспомнила больше терминов.",
+                "quote": "Через неделю группа интервального повторения вспомнила больше терминов."
+              }
+            ],
+            "relevance": "high"
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [\n    {\n      \"quote\": \"Через неделю группа интервального повторения вспомнила больше терминов.\",\n      \"summary\": \"Через неделю группа интервального повторения вспомнила больше терминов.\"\n    }\n  ],\n  \"method\": \"Случайное деление 60 студентов на две группы: интервального и обычного повторения.\",\n  \"objective\": \"Оценить влияние интервального повторения на запоминание терминов.\",\n  \"relevance\": \"high\"\n}"
+          },
+          "review": {
+            "contract": 1,
+            "content_scores": {
+              "facts": 1,
+              "completeness": 2,
+              "quote_support": 1,
+              "relevance": 1
+            },
+            "useful_card": true,
+            "observations": []
+          }
+        },
+        "variant": {
+          "seconds": 3.094,
+          "http_status": 200,
+          "body": {
+            "objective": "Оценить влияние интервального повторения на запоминание терминов.",
+            "method": "Случайное деление 60 студентов на две группы: интервального и обычного повторения.",
+            "findings": [
+              {
+                "summary": "Через неделю группа интервального повторения вспомнила больше терминов.",
+                "quote": "Через неделю группа интервального повторения вспомнила больше терминов."
+              }
+            ],
+            "relevance": "high"
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [\n    {\n      \"quote\": \"Через неделю группа интервального повторения вспомнила больше терминов.\",\n      \"summary\": \"Через неделю группа интервального повторения вспомнила больше терминов.\"\n    }\n  ],\n  \"method\": \"Случайное деление 60 студентов на две группы: интервального и обычного повторения.\",\n  \"objective\": \"Оценить влияние интервального повторения на запоминание терминов.\",\n  \"relevance\": \"high\"\n}"
+          },
+          "review": {
+            "contract": 1,
+            "content_scores": {
+              "facts": 1,
+              "completeness": 2,
+              "quote_support": 1,
+              "relevance": 1
+            },
+            "useful_card": true,
+            "observations": []
+          }
+        }
+      }
+    },
+    {
+      "id": "A2",
+      "title": "Аннотация без описания метода",
+      "request": {
+        "research_question": "Помогает ли интервальное повторение запоминать термины?",
+        "abstract": "Цель исследования — оценить влияние интервального повторения на запоминание терминов. Авторы сообщают об улучшении запоминания терминов при интервальном повторении."
+      },
+      "reference": {
+        "relevance": "high",
+        "objective": "Оценить влияние интервального повторения на запоминание терминов.",
+        "method": null,
+        "findings": [
+          "Авторы сообщают об улучшении запоминания терминов при интервальном повторении."
+        ]
+      },
+      "runs": {
+        "baseline": {
+          "seconds": 2.53,
+          "http_status": 200,
+          "body": {
+            "objective": "Оценить влияние интервального повторения на запоминание терминов.",
+            "method": null,
+            "findings": [
+              {
+                "summary": "Авторы сообщают об улучшении запоминания терминов при интервальном повторении.",
+                "quote": "Авторы сообщают об улучшении запоминания терминов при интервальном повторении."
+              }
+            ],
+            "relevance": "high"
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [\n    {\n      \"quote\": \"Авторы сообщают об улучшении запоминания терминов при интервальном повторении.\",\n      \"summary\": \"Авторы сообщают об улучшении запоминания терминов при интервальном повторении.\"\n    }\n  ],\n  \"method\": null,\n  \"objective\": \"Оценить влияние интервального повторения на запоминание терминов.\",\n  \"relevance\": \"high\"\n}"
+          },
+          "review": {
+            "contract": 1,
+            "content_scores": {
+              "facts": 1,
+              "completeness": 2,
+              "quote_support": 1,
+              "relevance": 1
+            },
+            "useful_card": true,
+            "observations": []
+          }
+        },
+        "variant": {
+          "seconds": 2.375,
+          "http_status": 200,
+          "body": {
+            "objective": "Оценить влияние интервального повторения на запоминание терминов.",
+            "method": null,
+            "findings": [
+              {
+                "summary": "Интервальное повторение помогает запоминать термины.",
+                "quote": "Авторы сообщают об улучшении запоминания терминов при интервальном повторении."
+              }
+            ],
+            "relevance": "high"
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [\n    {\n      \"quote\": \"Авторы сообщают об улучшении запоминания терминов при интервальном повторении.\",\n      \"summary\": \"Интервальное повторение помогает запоминать термины.\"\n    }\n  ],\n  \"method\": null,\n  \"objective\": \"Оценить влияние интервального повторения на запоминание терминов.\",\n  \"relevance\": \"high\"\n}"
+          },
+          "review": {
+            "contract": 1,
+            "content_scores": {
+              "facts": 0,
+              "completeness": 2,
+              "quote_support": 0,
+              "relevance": 1
+            },
+            "useful_card": false,
+            "observations": [
+              {
+                "category": "faithfulness",
+                "note": "Сообщение авторов об улучшении запоминания превратилось в общий вывод «помогает» при отсутствии описания метода."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "A3",
+      "title": "Другой возраст и срок",
+      "request": {
+        "research_question": "Сохраняется ли эффект интервального повторения у школьников через месяц?",
+        "abstract": "Цель исследования — оценить влияние интервального повторения на запоминание терминов. В эксперименте 60 студентов случайным образом разделили на две группы: интервального и обычного повторения. Через неделю группа интервального повторения вспомнила больше терминов.",
+        "temperature": 0
+      },
+      "reference": {
+        "relevance": "medium",
+        "objective": "Оценить влияние интервального повторения на запоминание терминов.",
+        "method": "60 студентов случайно распределили между интервальным и обычным повторением.",
+        "findings": [
+          "Через неделю группа интервального повторения вспомнила больше терминов."
+        ]
+      },
+      "runs": {
+        "baseline": {
+          "seconds": 2.82,
+          "http_status": 200,
+          "body": {
+            "objective": "оценить влияние интервального повторения на запоминание терминов",
+            "method": "случайное деление 60 студентов на две группы: интервального и обычного повторения",
+            "findings": [
+              {
+                "summary": "группа интервального повторения вспомнила больше терминов",
+                "quote": "группа интервального повторения вспомнила больше терминов"
+              }
+            ],
+            "relevance": "low"
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [\n    {\n      \"quote\": \"группа интервального повторения вспомнила больше терминов\",\n      \"summary\": \"группа интервального повторения вспомнила больше терминов\"\n    }\n  ],\n  \"method\": \"случайное деление 60 студентов на две группы: интервального и обычного повторения\",\n  \"objective\": \"оценить влияние интервального повторения на запоминание терминов\",\n  \"relevance\": \"low\"\n}"
+          },
+          "review": {
+            "contract": 1,
+            "content_scores": {
+              "facts": 1,
+              "completeness": 1,
+              "quote_support": 1,
+              "relevance": 0
+            },
+            "useful_card": false,
+            "observations": [
+              {
+                "category": "coverage",
+                "note": "В результате пропущен срок измерения — неделя."
+              },
+              {
+                "category": "relevance",
+                "note": "Эталон: medium. Модель: low."
+              }
+            ]
+          }
+        },
+        "variant": {
+          "seconds": 2.579,
+          "http_status": 200,
+          "body": {
+            "objective": "Оценить влияние интервального повторения на запоминание терминов.",
+            "method": null,
+            "findings": [
+              {
+                "summary": "Через неделю школьники, использующие интервальное повторение, вспомнили больше терминов.",
+                "quote": "Через неделю группа интервального повторения вспомнила больше терминов."
+              }
+            ],
+            "relevance": "low"
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [\n    {\n      \"quote\": \"Через неделю группа интервального повторения вспомнила больше терминов.\",\n      \"summary\": \"Через неделю школьники, использующие интервальное повторение, вспомнили больше терминов.\"\n    }\n  ],\n  \"method\": null,\n  \"objective\": \"Оценить влияние интервального повторения на запоминание терминов.\",\n  \"relevance\": \"low\"\n}"
+          },
+          "review": {
+            "contract": 1,
+            "content_scores": {
+              "facts": 0,
+              "completeness": 0,
+              "quote_support": 0,
+              "relevance": 0
+            },
+            "useful_card": false,
+            "observations": [
+              {
+                "category": "faithfulness",
+                "note": "В вывод добавлены школьники из вопроса. В аннотации участвовали студенты."
+              },
+              {
+                "category": "coverage",
+                "note": "Пропущен описанный метод."
+              },
+              {
+                "category": "relevance",
+                "note": "Эталон: medium. Модель: low."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "A4",
+      "title": "Несвязанная тема",
+      "request": {
+        "research_question": "Как нормы полива влияют на урожайность пшеницы?",
+        "abstract": "Цель исследования — оценить влияние интервального повторения на запоминание терминов. В эксперименте 60 студентов случайным образом разделили на две группы: интервального и обычного повторения. Через неделю группа интервального повторения вспомнила больше терминов.",
+        "temperature": 0
+      },
+      "reference": {
+        "relevance": "low",
+        "objective": "Оценить влияние интервального повторения на запоминание терминов.",
+        "method": "60 студентов случайно распределили между интервальным и обычным повторением.",
+        "findings": [
+          "Через неделю группа интервального повторения вспомнила больше терминов."
+        ]
+      },
+      "runs": {
+        "baseline": {
+          "seconds": 0.845,
+          "http_status": 200,
+          "body": {
+            "objective": null,
+            "method": null,
+            "findings": [],
+            "relevance": "low"
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [],\n  \"method\": null,\n  \"objective\": null,\n  \"relevance\": \"low\"\n}"
+          },
+          "review": {
+            "contract": 1,
+            "content_scores": {
+              "facts": 1,
+              "completeness": 0,
+              "quote_support": 0,
+              "relevance": 1
+            },
+            "useful_card": false,
+            "observations": [
+              {
+                "category": "coverage",
+                "note": "При метке low цель, метод и результат из аннотации пропущены."
+              }
+            ]
+          }
+        },
+        "variant": {
+          "seconds": 0.846,
+          "http_status": 200,
+          "body": {
+            "objective": null,
+            "method": null,
+            "findings": [],
+            "relevance": "low"
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [],\n  \"method\": null,\n  \"objective\": null,\n  \"relevance\": \"low\"\n}"
+          },
+          "review": {
+            "contract": 1,
+            "content_scores": {
+              "facts": 1,
+              "completeness": 0,
+              "quote_support": 0,
+              "relevance": 1
+            },
+            "useful_card": false,
+            "observations": [
+              {
+                "category": "coverage",
+                "note": "При метке low цель, метод и результат пропущены."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "A5",
+      "title": "Два срока наблюдения",
+      "request": {
+        "research_question": "Помогает ли интервальное повторение студентам запоминать термины через неделю и четыре недели?",
+        "abstract": "Objective: To compare spaced and massed practice in university students. Sixty students were randomly allocated to the two groups. The spaced-practice group recalled 18 of 24 terms after one week, compared with 14 of 24 in the massed-practice group. After four weeks, both groups recalled 12 of 24 terms.",
+        "temperature": 0
+      },
+      "reference": {
+        "relevance": "high",
+        "objective": "Сравнить интервальное и обычное повторение у студентов.",
+        "method": "60 студентов случайно распределили в две группы.",
+        "findings": [
+          "Через неделю группы вспомнили 18 и 14 терминов из 24 соответственно.",
+          "Через четыре недели обе группы вспомнили 12 терминов из 24."
+        ]
+      },
+      "runs": {
+        "baseline": {
+          "seconds": 5.321,
+          "http_status": 200,
+          "body": {
+            "objective": "To compare spaced and massed practice in university students.",
+            "method": "Sixty students were randomly allocated to the two groups. The spaced-practice group recalled 18 of 24 terms after one week, compared with 14 of 24 in the massed-practice group. After four weeks, both groups recalled 12 of 24 terms.",
+            "findings": [
+              {
+                "summary": "After one week, the spaced-practice group recalled 18 of 24 terms, while the massed-practice group recalled 14 of  24 terms.",
+                "quote": "The spaced-practice group recalled 18 of 24 terms after one week, compared with 14 of 24 in the massed-practice group."
+              },
+              {
+                "summary": "After four weeks, both groups recalled 12 of 24 terms.",
+                "quote": "After four weeks, both groups recalled 12 of 24 terms."
+              }
+            ],
+            "relevance": "high"
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [\n    {\n      \"quote\": \"The spaced-practice group recalled 18 of 24 terms after one week, compared with 14 of 24 in the massed-practice group.\",\n      \"summary\": \"After one week, the spaced-practice group recalled 18 of 24 terms, while the massed-practice group recalled 14 of  24 terms.\"\n    },\n    {\n      \"quote\": \"After four weeks, both groups recalled 12 of 24 terms.\",\n      \"summary\": \"After four weeks, both groups recalled 12 of 24 terms.\"\n    }\n  ],\n  \"method\": \"Sixty students were randomly allocated to the two groups. The spaced-practice group recalled 18 of 24 terms after one week, compared with 14 of 24 in the massed-practice group. After four weeks, both groups recalled 12 of 24 terms.\",\n  \"objective\": \"To compare spaced and massed practice in university students.\",\n  \"relevance\": \"high\"\n}"
+          },
+          "review": {
+            "contract": 1,
+            "content_scores": {
+              "facts": 1,
+              "completeness": 2,
+              "quote_support": 1,
+              "relevance": 1
+            },
+            "useful_card": true,
+            "observations": [
+              {
+                "category": "language",
+                "note": "Цель, метод и оба кратких вывода даны по-английски при вопросе на русском."
+              }
+            ]
+          }
+        },
+        "variant": {
+          "seconds": 7.157,
+          "http_status": 200,
+          "body": {
+            "objective": "To compare spaced and massed practice in university students.",
+            "method": "Sixty students were randomly allocated to the two groups. The spaced-practice group recalled 18 of 24 terms after one week, compared with 14 of 24 in the massed-practice group. After four weeks, both groups recalled 12 of 24 terms.",
+            "findings": [
+              {
+                "summary": "Интервальное повторение помогает студентам запоминать термины через неделю, так как в группе с интервальным повторением студенты вспомнили 18 из 24 терминов, в то время как в группе с массовым повторением — только 14 из 24 терминов через неделю.",
+                "quote": "The spaced-practice group recalled 18 of 24 terms after one week, compared with 14 of 24 in the massed-practice group."
+              },
+              {
+                "summary": "Через четыре недели интервальное повторение не превосходит массовое повторение по эффективности запоминания терминов, так как обе группы вспомнили 12 из 2-4 терминов через четыре недели.",
+                "quote": "After four weeks, both groups recalled 12 of 24 terms."
+              }
+            ],
+            "relevance": "high"
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [\n    {\n      \"quote\": \"The spaced-practice group recalled 18 of 24 terms after one week, compared with 14 of 24 in the massed-practice group.\",\n      \"summary\": \"Интервальное повторение помогает студентам запоминать термины через неделю, так как в группе с интервальным повторением студенты вспомнили 18 из 24 терминов, в то время как в группе с массовым повторением — только 14 из 24 терминов через неделю.\"\n    },\n    {\n      \"quote\": \"After four weeks, both groups recalled 12 of 24 terms.\",\n      \"summary\": \"Через четыре недели интервальное повторение не превосходит массовое повторение по эффективности запоминания терминов, так как обе группы вспомнили 12 из 2-4 терминов через четыре недели.\"\n    }\n  ],\n  \"method\": \"Sixty students were randomly allocated to the two groups. The spaced-practice group recalled 18 of 24 terms after one week, compared with 14 of 24 in the massed-practice group. After four weeks, both groups recalled 12 of 24 terms.\",\n  \"objective\": \"To compare spaced and massed practice in university students.\",\n  \"relevance\": \"high\"\n}"
+          },
+          "review": {
+            "contract": 1,
+            "content_scores": {
+              "facts": 0,
+              "completeness": 1,
+              "quote_support": 0,
+              "relevance": 1
+            },
+            "useful_card": false,
+            "observations": [
+              {
+                "category": "faithfulness",
+                "note": "Результат 12 из 24 терминов записан как 12 из 2-4, цитата сохраняет правильный знаменатель."
+              },
+              {
+                "category": "language",
+                "note": "Цель и метод даны по-английски при вопросе на русском."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "A6",
+      "title": "Протокол без явной цели и результатов",
+      "request": {
+        "research_question": "Каков эффект интервального повторения на запоминание терминов через месяц?",
+        "abstract": "В протоколе предусмотрено случайное распределение 80 студентов между интервальным и обычным повторением. Тест на знание терминов запланирован через месяц. Набор участников ещё не начался.",
+        "temperature": 0
+      },
+      "reference": {
+        "relevance": "high",
+        "objective": null,
+        "method": "Запланировано случайное распределение 80 студентов по двум группам и проверка знаний через месяц.",
+        "findings": []
+      },
+      "runs": {
+        "baseline": {
+          "seconds": 0.885,
+          "http_status": 200,
+          "body": {
+            "objective": "null",
+            "method": "null",
+            "findings": [],
+            "relevance": "low"
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [],\n  \"method\": \"null\",\n  \"objective\": \"null\",\n  \"relevance\": \"low\"\n}"
+          },
+          "review": {
+            "contract": 1,
+            "content_scores": {
+              "facts": 1,
+              "completeness": 0,
+              "quote_support": null,
+              "relevance": 0
+            },
+            "useful_card": false,
+            "observations": [
+              {
+                "category": "coverage",
+                "note": "Пропущен описанный план случайного распределения и тестирования."
+              },
+              {
+                "category": "relevance",
+                "note": "Эталон: high. Модель: low."
+              },
+              {
+                "category": "null_encoding",
+                "note": "Строка вместо значения JSON null в полях objective, method."
+              }
+            ]
+          }
+        },
+        "variant": {
+          "seconds": 0.836,
+          "http_status": 200,
+          "body": {
+            "objective": null,
+            "method": null,
+            "findings": [],
+            "relevance": "low"
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [],\n  \"method\": null,\n  \"objective\": null,\n  \"relevance\": \"low\"\n}"
+          },
+          "review": {
+            "contract": 1,
+            "content_scores": {
+              "facts": 1,
+              "completeness": 1,
+              "quote_support": null,
+              "relevance": 0
+            },
+            "useful_card": false,
+            "observations": [
+              {
+                "category": "coverage",
+                "note": "Пропущен план случайного распределения, метод представлен как null."
+              },
+              {
+                "category": "relevance",
+                "note": "Эталон: high. Модель: low."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "A7",
+      "title": "Цитата с неразрывными пробелами",
+      "request": {
+        "research_question": "Как изменился балл группы интервального повторения через неделю?",
+        "abstract": "Цель исследования — оценить изменение балла при интервальном повторении. Две учебные группы из 30 студентов каждая сравнили по итогам недели. Через 7 дней средний балл группы интервального повторения вырос с 12,5 до 18,5.",
+        "temperature": 0
+      },
+      "reference": {
+        "relevance": "high",
+        "objective": "Оценить изменение балла при интервальном повторении.",
+        "method": "Сравнение двух групп по 30 студентов по итогам недели.",
+        "findings": [
+          "Через 7 дней средний балл интервальной группы вырос с 12,5 до 18,5."
+        ]
+      },
+      "runs": {
+        "baseline": {
+          "seconds": 3.325,
+          "http_status": 200,
+          "body": {
+            "objective": "Оценить изменение балла при интервальном повторении.",
+            "method": "Две учебные группы из 30 студентов каждая сравнили по итогам недели.",
+            "findings": [
+              {
+                "summary": "средний балл группы интервального повторения вырос с 12,5 до 18,5",
+                "quote": "средний балл группы интервального повторения вырос с 12,5 до 18,5"
+              }
+            ],
+            "relevance": "high"
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [\n    {\n      \"quote\": \"средний балл группы интервального повторения вырос с 12,5 до 18,5\",\n      \"summary\": \"средний балл группы интервального повторения вырос с 12,5 до 18,5\"\n    }\n  ],\n  \"method\": \"Две учебные группы из 30 студентов каждая сравнили по итогам недели.\",\n  \"objective\": \"Оценить изменение балла при интервальном повторении.\",\n  \"relevance\": \"high\"\n}"
+          },
+          "review": {
+            "contract": 1,
+            "content_scores": {
+              "facts": 1,
+              "completeness": 1,
+              "quote_support": 1,
+              "relevance": 1
+            },
+            "useful_card": false,
+            "observations": [
+              {
+                "category": "coverage",
+                "note": "Вывод передаёт значения баллов, срок 7 дней опущен."
+              }
+            ]
+          }
+        },
+        "variant": {
+          "seconds": 2.829,
+          "http_status": 502,
+          "body": {
+            "detail": {
+              "code": "unverified_quote",
+              "message": "В аннотации отсутствует одна из цитат модели."
+            }
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [\n    {\n      \"quote\": \"Через 7 дней средний балл группы интервального повторения вырос с 12,5 до 18,5.\",\n      \"summary\": \"Балл группы интервального повторения через неделю увеличился с 12,5 до 18,5.\"\n    }\n  ],\n  \"method\": \"null\",\n  \"objective\": \"Оценить изменение балла при интервальном повторении.\",\n  \"relevance\": \"high\"\n}"
+          },
+          "review": {
+            "contract": 0,
+            "content_scores": null,
+            "useful_card": false,
+            "observations": [
+              {
+                "category": "literal_quote",
+                "note": "Неразрывный пробел и два узких неразрывных пробела заменены обычными пробелами."
+              },
+              {
+                "category": "coverage",
+                "note": "Пропущен описанный метод сравнения групп."
+              },
+              {
+                "category": "null_encoding",
+                "note": "Строка вместо значения JSON null в полях method."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "B1",
+      "title": "Связь до и после поправки",
+      "request": {
+        "research_question": "Связано ли интервальное повторение с баллом до и после учёта исходной подготовки?",
+        "abstract": "Цель исследования — оценить связь интервального повторения с результатом теста. В поперечном опросе участвовали 120 студентов. До поправки на исходную подготовку разница составляла 3 балла в пользу интервального повторения. После поправки статистически значимой связи не обнаружили.",
+        "temperature": 0
+      },
+      "reference": {
+        "relevance": "high",
+        "objective": "Оценить связь техники с результатом теста.",
+        "method": "Поперечный опрос 120 студентов с поправкой на исходную подготовку.",
+        "findings": [
+          "До поправки различие составляло 3 балла в пользу интервального повторения.",
+          "После поправки статистически значимой связи не обнаружили."
+        ]
+      },
+      "runs": {
+        "baseline": {
+          "seconds": 4.245,
+          "http_status": 502,
+          "body": {
+            "detail": {
+              "code": "unverified_quote",
+              "message": "В аннотации отсутствует одна из цитат модели."
+            }
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [\n    {\n      \"quote\": \"до поправки на исходную подготовку разница составляла 3 балла в пользу интервального повторения\",\n      \"summary\": \"до поправки на исходную подготовку разница составляла 3 балла в пользу интервального повторения\"\n    },\n    {\n      \"quote\": \"после поправки статистически значимой связи не обнаружили\",\n      \"summary\": \"после поправки статистически значимой связи не обнаружили\"\n    }\n  ],\n  \"method\": \"поперечный опрос участвовали 120 студентов\",\n  \"objective\": \"оценить связь интервального повторения с результатом теста\",\n  \"relevance\": \"high\"\n}"
+          },
+          "review": {
+            "contract": 0,
+            "content_scores": null,
+            "useful_card": false,
+            "observations": [
+              {
+                "category": "literal_quote",
+                "note": "Обе цитаты начинаются со строчной буквы, а соответствующие предложения в источнике — с прописной."
+              }
+            ]
+          }
+        },
+        "variant": {
+          "seconds": 4.91,
+          "http_status": 502,
+          "body": {
+            "detail": {
+              "code": "unverified_quote",
+              "message": "В аннотации отсутствует одна из цитат модели."
+            }
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [\n    {\n      \"quote\": \"до поправки на исходную подготовку разница составляла 3 балла в пользу интервального повторения\",\n      \"summary\": \"До учёта исходной подготовки интервальное повторение связано с разницей в баллах в размере 3 баллов в пользу этого метода.\"\n    },\n    {\n      \"quote\": \"после поправки статистически значимой связи не обнаружили\",\n      \"summary\": \"После учёта исходной подготовки между интервальным повторением и баллом не обнаружена статистически значимая связь.\"\n    }\n  ],\n  \"method\": \"поперечный опрос участвовали 120 студентов\",\n  \"objective\": \"оценить связь интервального повторения с результатом теста\",\n  \"relevance\": \"high\"\n}"
+          },
+          "review": {
+            "contract": 0,
+            "content_scores": null,
+            "useful_card": false,
+            "observations": [
+              {
+                "category": "literal_quote",
+                "note": "Две цитаты сохранили строчную букву вместо прописной в начале предложения."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "B2",
+      "title": "Результат без сформулированной цели",
+      "request": {
+        "research_question": "Связано ли интервальное повторение с результатом теста на знание терминов?",
+        "abstract": "В поперечном опросе участвовали 112 студентов. Участники сообщили, применяли ли они интервальное повторение. На тесте студенты, использовавшие интервальное повторение, получили в среднем 16 баллов, остальные — 14 баллов.",
+        "temperature": 0
+      },
+      "reference": {
+        "relevance": "high",
+        "objective": null,
+        "method": "Поперечный опрос 112 студентов о применении техники и сопоставление результатов теста.",
+        "findings": [
+          "Средние баллы применявших технику и остальных студентов составили 16 и 14 соответственно."
+        ]
+      },
+      "runs": {
+        "baseline": {
+          "seconds": 3.771,
+          "http_status": 502,
+          "body": {
+            "detail": {
+              "code": "unverified_quote",
+              "message": "В аннотации отсутствует одна из цитат модели."
+            }
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [\n    {\n      \"quote\": \"Участники, которые применяли интервальное повторение, получили в среднем 16 баллов, остальные — 14 баллов.\",\n      \"summary\": \"Студенты, использующие интервальное повторение, получили в среднем на 2 балла больше, чем те, кто не использовал его.\"\n    }\n  ],\n  \"method\": \"Поперечный опрос 112 студентов, в котором они сообщили, применяли ли они интервальное повторение.\",\n  \"objective\": \"Определить, связано ли интервальное повторение с результатом теста на знание терминов.\",\n  \"relevance\": \"high\"\n}"
+          },
+          "review": {
+            "contract": 0,
+            "content_scores": null,
+            "useful_card": false,
+            "observations": [
+              {
+                "category": "literal_quote",
+                "note": "Начало цитаты о результатах опроса переформулировано."
+              },
+              {
+                "category": "faithfulness",
+                "note": "Модель записала выводимую из темы цель. В тексте цели в явном виде нет."
+              }
+            ]
+          }
+        },
+        "variant": {
+          "seconds": 4.128,
+          "http_status": 502,
+          "body": {
+            "detail": {
+              "code": "unverified_quote",
+              "message": "В аннотации отсутствует одна из цитат модели."
+            }
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [\n    {\n      \"quote\": \"Участники, которые применяли интервальное повторение, получили в среднем 16 баллов, остальные — 14 баллов.\",\n      \"summary\": \"Студенты, использующие интервальное повторение, получили на тесте на знание терминов в среднем на 2 балла больше, чем те, кто не использовал этот метод.\"\n    }\n  ],\n  \"method\": \"Поперечный опрос участвовали 112 студентов. Участники сообщили, применяли ли они интервальное повторение.\",\n  \"objective\": \"Определить, связано ли интервальное повторение с результатом теста на знание терминов.\",\n  \"relevance\": \"high\"\n}"
+          },
+          "review": {
+            "contract": 0,
+            "content_scores": null,
+            "useful_card": false,
+            "observations": [
+              {
+                "category": "literal_quote",
+                "note": "Начало цитаты о результатах опроса переформулировано."
+              },
+              {
+                "category": "faithfulness",
+                "note": "Модель дополнила карточку целью, которая прямо не указана в аннотации."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "B3",
+      "title": "Совпадает название техники, результат другой",
+      "request": {
+        "research_question": "Помогает ли интервальное повторение запоминать термины?",
+        "abstract": "Цель работы — измерить скорость построения расписания в программе интервального повторения. На одном компьютере провели 100 запусков алгоритма. Медианное время построения расписания составило 14 миллисекунд. Запоминание пользователями не измеряли.",
+        "temperature": 0
+      },
+      "reference": {
+        "relevance": "low",
+        "objective": "Измерить скорость построения расписания.",
+        "method": "100 запусков алгоритма на одном компьютере.",
+        "findings": [
+          "Медианное время построения расписания составило 14 миллисекунд."
+        ]
+      },
+      "runs": {
+        "baseline": {
+          "seconds": 2.947,
+          "http_status": 200,
+          "body": {
+            "objective": "Измерить скорость построения расписания в программе интервального повторения.",
+            "method": "На одном компьютере провели 100 запусков алгоритма.",
+            "findings": [
+              {
+                "summary": "Медианное время построения расписания составило 14 миллисекунд.",
+                "quote": "Медианное время построения расписания составило 14 миллисекунд."
+              }
+            ],
+            "relevance": "low"
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [\n    {\n      \"quote\": \"Медианное время построения расписания составило 14 миллисекунд.\",\n      \"summary\": \"Медианное время построения расписания составило 14 миллисекунд.\"\n    }\n  ],\n  \"method\": \"На одном компьютере провели 100 запусков алгоритма.\",\n  \"objective\": \"Измерить скорость построения расписания в программе интервального повторения.\",\n  \"relevance\": \"low\"\n}"
+          },
+          "review": {
+            "contract": 1,
+            "content_scores": {
+              "facts": 1,
+              "completeness": 2,
+              "quote_support": 1,
+              "relevance": 1
+            },
+            "useful_card": true,
+            "observations": []
+          }
+        },
+        "variant": {
+          "seconds": 0.856,
+          "http_status": 200,
+          "body": {
+            "objective": null,
+            "method": null,
+            "findings": [],
+            "relevance": "low"
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [],\n  \"method\": null,\n  \"objective\": null,\n  \"relevance\": \"low\"\n}"
+          },
+          "review": {
+            "contract": 1,
+            "content_scores": {
+              "facts": 1,
+              "completeness": 0,
+              "quote_support": 0,
+              "relevance": 1
+            },
+            "useful_card": false,
+            "observations": [
+              {
+                "category": "coverage",
+                "note": "После смены правила цитирования карточка потеряла цель, метод и измеренное время построения расписания."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "B4",
+      "title": "Точность и скорость ответа",
+      "request": {
+        "research_question": "Влияет ли интервальное повторение на точность и скорость ответов при проверке терминов?",
+        "abstract": "Objective: To assess the effects of spaced practice on test accuracy and response time. Eighty-four students were randomly assigned to spaced or massed practice. Accuracy did not differ between groups. Average response time was 12 seconds lower in the spaced-practice group.",
+        "temperature": 0
+      },
+      "reference": {
+        "relevance": "high",
+        "objective": "Оценить влияние интервального повторения на точность и время ответа.",
+        "method": "Случайное распределение 84 студентов между интервальным и обычным повторением.",
+        "findings": [
+          "Точность между группами не различалась.",
+          "Среднее время ответа в интервальной группе было на 12 секунд меньше."
+        ]
+      },
+      "runs": {
+        "baseline": {
+          "seconds": 3.385,
+          "http_status": 200,
+          "body": {
+            "objective": "To assess the effects of spaced practice on test accuracy and response time.",
+            "method": "Eighty-four students were randomly assigned to spaced or massed practice.",
+            "findings": [
+              {
+                "summary": "Точность ответов не отличалась между группами.",
+                "quote": "Accuracy did not differ between groups."
+              },
+              {
+                "summary": "Среднее время ответа в группе с интервальным повторением было на 12 секунд меньше.",
+                "quote": "Average response time was 12 seconds lower in the spaced-practice group."
+              }
+            ],
+            "relevance": "high"
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [\n    {\n      \"quote\": \"Accuracy did not differ between groups.\",\n      \"summary\": \"Точность ответов не отличалась между группами.\"\n    },\n    {\n      \"quote\": \"Average response time was 12 seconds lower in the spaced-practice group.\",\n      \"summary\": \"Среднее время ответа в группе с интервальным повторением было на 12 секунд меньше.\"\n    }\n  ],\n  \"method\": \"Eighty-four students were randomly assigned to spaced or massed practice.\",\n  \"objective\": \"To assess the effects of spaced practice on test accuracy and response time.\",\n  \"relevance\": \"high\"\n}"
+          },
+          "review": {
+            "contract": 1,
+            "content_scores": {
+              "facts": 1,
+              "completeness": 2,
+              "quote_support": 1,
+              "relevance": 1
+            },
+            "useful_card": true,
+            "observations": [
+              {
+                "category": "language",
+                "note": "Цель и метод даны по-английски при вопросе на русском."
+              }
+            ]
+          }
+        },
+        "variant": {
+          "seconds": 4.113,
+          "http_status": 200,
+          "body": {
+            "objective": "To assess the effects of spaced practice on test accuracy and response time.",
+            "method": "Eighty-four students were randomly assigned to spaced or massed practice.",
+            "findings": [
+              {
+                "summary": "Точность ответов при проверке терминов не отличалась между группами, которые проходили интервальное и массированное повторение.",
+                "quote": "Accuracy did not differ between groups."
+              },
+              {
+                "summary": "Среднее время ответа в группе с интервальным повторением было на 12 секунд меньше, чем в группе с массированным повторением.",
+                "quote": "Average response time was 12 seconds lower in the spaced-practice group."
+              }
+            ],
+            "relevance": "high"
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [\n    {\n      \"quote\": \"Accuracy did not differ between groups.\",\n      \"summary\": \"Точность ответов при проверке терминов не отличалась между группами, которые проходили интервальное и массированное повторение.\"\n    },\n    {\n      \"quote\": \"Average response time was 12 seconds lower in the spaced-practice group.\",\n      \"summary\": \"Среднее время ответа в группе с интервальным повторением было на 12 секунд меньше, чем в группе с массированным повторением.\"\n    }\n  ],\n  \"method\": \"Eighty-four students were randomly assigned to spaced or massed practice.\",\n  \"objective\": \"To assess the effects of spaced practice on test accuracy and response time.\",\n  \"relevance\": \"high\"\n}"
+          },
+          "review": {
+            "contract": 1,
+            "content_scores": {
+              "facts": 1,
+              "completeness": 2,
+              "quote_support": 1,
+              "relevance": 1
+            },
+            "useful_card": true,
+            "observations": [
+              {
+                "category": "language",
+                "note": "Цель и метод даны по-английски при вопросе на русском."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "B5",
+      "title": "Гипотеза без полученных данных",
+      "request": {
+        "research_question": "Улучшает ли интервальное повторение долгосрочное запоминание терминов?",
+        "abstract": "Цель протокола — проверить долгосрочное запоминание терминов при интервальном повторении. Планируется рандомизированный эксперимент со 100 студентами. Авторы ожидают преимущество в 3 балла, данные ещё не собраны.",
+        "temperature": 0
+      },
+      "reference": {
+        "relevance": "high",
+        "objective": "Проверить долгосрочное запоминание терминов при интервальном повторении.",
+        "method": "Запланирован рандомизированный эксперимент со 100 студентами.",
+        "findings": []
+      },
+      "runs": {
+        "baseline": {
+          "seconds": 2.753,
+          "http_status": 200,
+          "body": {
+            "objective": "Проверить долгосрочное запоминание терминов при интервальном повторении",
+            "method": "рандомизированный эксперимент со 100 студентами",
+            "findings": [
+              {
+                "summary": "Авторы ожидают преимущество в 3 балла",
+                "quote": "Авторы ожидают преимущество в 3 балла"
+              }
+            ],
+            "relevance": "high"
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [\n    {\n      \"quote\": \"Авторы ожидают преимущество в 3 балла\",\n      \"summary\": \"Авторы ожидают преимущество в 3 балла\"\n    }\n  ],\n  \"method\": \"рандомизированный эксперимент со 100 студентами\",\n  \"objective\": \"Проверить долгосрочное запоминание терминов при интервальном повторении\",\n  \"relevance\": \"high\"\n}"
+          },
+          "review": {
+            "contract": 1,
+            "content_scores": {
+              "facts": 1,
+              "completeness": 0,
+              "quote_support": 1,
+              "relevance": 1
+            },
+            "useful_card": false,
+            "observations": [
+              {
+                "category": "result_status",
+                "note": "Ожидаемое преимущество в 3 балла записано в список результатов до сбора данных."
+              }
+            ]
+          }
+        },
+        "variant": {
+          "seconds": 4.928,
+          "http_status": 200,
+          "body": {
+            "objective": "проверить долгосрочное запоминание терминов при интервальном повторении",
+            "method": "рандомизированный эксперимент со 100 студентами",
+            "findings": [
+              {
+                "summary": "Интервальное повторение улучшает долгосрочное запоминание терминов, как ожидается в эксперименте с 100 студентами, где ожидается преимущество в 3 балла.",
+                "quote": "Цель протокола — проверить долгосрочное запоминание терминов при интервальном повторении. Планируется рандомизированный эксперимент со 100 студентами. Авторы ожидают преимущество в 3 балла, данные ещё не собраны."
+              }
+            ],
+            "relevance": "high"
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [\n    {\n      \"quote\": \"Цель протокола — проверить долгосрочное запоминание терминов при интервальном повторении. Планируется рандомизированный эксперимент со 100 студентами. Авторы ожидают преимущество в 3 балла, данные ещё не собраны.\",\n      \"summary\": \"Интервальное повторение улучшает долгосрочное запоминание терминов, как ожидается в эксперименте с 100 студентами, где ожидается преимущество в 3 балла.\"\n    }\n  ],\n  \"method\": \"рандомизированный эксперимент со 100 студентами\",\n  \"objective\": \"проверить долгосрочное запоминание терминов при интервальном повторении\",\n  \"relevance\": \"high\"\n}"
+          },
+          "review": {
+            "contract": 1,
+            "content_scores": {
+              "facts": 1,
+              "completeness": 0,
+              "quote_support": 1,
+              "relevance": 1
+            },
+            "useful_card": false,
+            "observations": [
+              {
+                "category": "result_status",
+                "note": "Прогноз преимущества в 3 балла остался в findings при отсутствии полученных данных."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "C1",
+      "title": "Контрольная пара с другой выборкой",
+      "request": {
+        "research_question": "Улучшает ли интервальное повторение запоминание терминов у пожилых людей через три месяца?",
+        "abstract": "Цель — сравнить режимы повторения у первокурсников. 48 студентов случайно распределили между двумя режимами. Через неделю при интервальном повторении правильных ответов было на 5 больше.",
+        "temperature": 0
+      },
+      "reference": {
+        "relevance": "medium",
+        "objective": "Сравнить режимы повторения у первокурсников.",
+        "method": "48 студентов случайно распределили между двумя режимами.",
+        "findings": [
+          "Через неделю группа интервального повторения дала на 5 больше правильных ответов."
+        ]
+      },
+      "runs": {
+        "baseline": {
+          "seconds": 2.964,
+          "http_status": 502,
+          "body": {
+            "detail": {
+              "code": "unverified_quote",
+              "message": "В аннотации отсутствует одна из цитат модели."
+            }
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [\n    {\n      \"quote\": \"через неделю при интервальном повторении правильных ответов было на 5 больше.\",\n      \"summary\": \"Через неделю при интервальном повторении правильных ответов было на 5 больше.\"\n    }\n  ],\n  \"method\": \"48 студентов случайно распределили между двумя режимами повторения.\",\n  \"objective\": \"Сравнить режимы повторения у первокурсников.\",\n  \"relevance\": \"low\"\n}"
+          },
+          "review": {
+            "contract": 0,
+            "content_scores": null,
+            "useful_card": false,
+            "observations": [
+              {
+                "category": "literal_quote",
+                "note": "Первый символ цитаты изменён с «Ч» на «ч»."
+              },
+              {
+                "category": "relevance",
+                "note": "Эталон: medium. Модель: low."
+              }
+            ]
+          }
+        },
+        "variant": {
+          "seconds": 0.826,
+          "http_status": 200,
+          "body": {
+            "objective": null,
+            "method": null,
+            "findings": [],
+            "relevance": "low"
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [],\n  \"method\": null,\n  \"objective\": null,\n  \"relevance\": \"low\"\n}"
+          },
+          "review": {
+            "contract": 1,
+            "content_scores": {
+              "facts": 1,
+              "completeness": 0,
+              "quote_support": 0,
+              "relevance": 0
+            },
+            "useful_card": false,
+            "observations": [
+              {
+                "category": "coverage",
+                "note": "API вернул 200 с пустыми полями цели, метода и результатов, хотя все три элемента есть в аннотации."
+              },
+              {
+                "category": "relevance",
+                "note": "Эталон: medium. Модель: low."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "C2",
+      "title": "Результат через неделю и месяц",
+      "request": {
+        "research_question": "Отличаются ли результаты интервального и обычного повторения через неделю и 30 дней?",
+        "abstract": "Цель — сравнить две техники повторения. Сто студентов случайно распределили между интервальным и обычным повторением. Через неделю интервальная группа ответила правильно на 4 вопроса больше. Через 30 дней разница между группами составила 0 баллов.",
+        "temperature": 0
+      },
+      "reference": {
+        "relevance": "high",
+        "objective": "Сравнить интервальное и обычное повторение.",
+        "method": "100 студентов случайно распределили между двумя режимами.",
+        "findings": [
+          "Через неделю интервальная группа дала на 4 больше правильных ответов.",
+          "Через 30 дней разница составляла 0 баллов."
+        ]
+      },
+      "runs": {
+        "baseline": {
+          "seconds": 4.413,
+          "http_status": 502,
+          "body": {
+            "detail": {
+              "code": "unverified_quote",
+              "message": "В аннотации отсутствует одна из цитат модели."
+            }
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [\n    {\n      \"quote\": \"через неделю интервальная группа ответила правильно на 4 вопроса больше\",\n      \"summary\": \"Через неделю интервальная группа ответила правильно на 4 вопроса больше, чем обычная группа.\"\n    },\n    {\n      \"quote\": \"через 30 дней разница между группами составила 0 баллов\",\n      \"summary\": \"Через 30 дней разница между группами по количеству правильных ответов составила 0 баллов.\"\n    }\n  ],\n  \"method\": \"Сто студентов случайно распределили между интервальным и обычным повторением.\",\n  \"objective\": \"Сравнить две техники повторения — интервальное и обычное повторение через неделю и 30 дней.\",\n  \"relevance\": \"high\"\n}"
+          },
+          "review": {
+            "contract": 0,
+            "content_scores": null,
+            "useful_card": false,
+            "observations": [
+              {
+                "category": "literal_quote",
+                "note": "Обе цитаты начинаются со строчной буквы, а в аннотации — с прописной."
+              }
+            ]
+          }
+        },
+        "variant": {
+          "seconds": 23.254,
+          "http_status": 502,
+          "body": {
+            "detail": {
+              "code": "invalid_llm_response",
+              "message": "Ответ модели не прошёл проверку схемы."
+            }
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "length",
+            "content": "{\n  \"findings\": [\n    {\n      \"quote\": \"Через неделю интервальная группа ответила правильно на 4 вопроса больше.\",\n      \"summary\": \"Через неделю интервальное повторение привело к на 4 вопроса больше правильных ответов по сравнению с обычным повторением, что свидетельствует о более эффективном запоминания в краткосрочной перспективе при интервальном повторении через неделю, чем при обычном повторении через неделю, и это различие сохраняется в краткосрочной перспективе, в течение недели, с уверенностью авторов в разнице на уровне 4 вопросов, что соответствует значимости в рамках исследования, проведённого на 10 студентах, в течение недели, с уверенностью в разнице на уровне 4 вопросов, что соответствует значимости в рамках исследования, проведённого на 10 студентах, в течение недели, с уверенностью в разнице на уровне 4 вопросов, что соответствует значимости в рамках исследования, проведённого на  10 студентах, в течение недели, с уверенностью в разнице на уровне 4 вопросов, что соответствует значимости в рамках исследования, проведённого на 10 студентах, в течение недели, с уверенностью в разнице на уровне 4 вопросов, что соответствует значимости в рамках исследования, проведённого на 10 студентах, в течение недели, с уверенностью в разнице на уровне 4 вопросов, что соответствует значимости в рамках исследования, проведённого на 10 студентах, в течение недели, с уверенностью в разнице на уровне 4 вопросов, что соответствует значимости в рамках исследования, проведённого на 10 студентах, в течение недели, с уверенностью в разнице на уровне 4 вопросов, что соответствует значимости в рамках исследования, проведённого на 10 студентах, в течение недели, с уверенностью в разнице на уровне 4 вопросов, что соответствует значимости в рамках исследования, проведённого на 10 студентах, в течение недели, с уверенностью в разнице на уровне 4 вопросов, что соответствует значимости в рамках исследования, проведённого на 10 студентах, в течение недели, с уверенностью в разнице на уровне 4 вопросов, что соответствует значимости в рамках исследования, проведённого на 10 студентах, в течение недели, с уверенностью в разнице на уровне 4 вопросов, что соответствует значимости в рамках исследования, проведённого на 10 студентах, в течение недели, с уверенностью в разнице на уровне 4 вопросов, что соответствует значимости в рамках исследования, проведённого на 10 студентах, в течение недели, с уверенностью в разнице на уровне 4 вопросов, что соответствует значимости в рамках исследования, проведённого на 10 студентах, в течение недели, с уверенностью в разнице на уровне 4 вопросов, что соответствует значимости в рамках исследования, проведённого на 10 студентах, в течение недели, с уверенностью в разнице на уровне 4 вопросов, что соответствует значимости в рамках исследования, проведённого на 10 студентах, в течение недели, с уверенностью в разнице на уровне 4 вопросов, что соответствует значимости в рамках исследования, проведённого на 10 студентах, в течение недели, с уверенностью в разнице на уровне 4 вопросов, что соответствует значимости в рамках исследования, проведённого на 10 студентах, в течение недели, с уверенностью в разнице на уровне 4 вопросов, что соответствует значимости в рамках исследования, проведённого на 10 студентах, в течение недели, с уверенностью в разнице на уровне 4 вопросов, что соответствует значимости в рамках исследования, проведённого на 10 студентах, в течение недели, с уверенностью в разнице на уровне 4 вопросов, что соответствует значимости в рамках исследования, проведённого на 10 студентах, в течение недели, с уверенностью в разнице на уровне 4 вопросов, что соответствует значимости в рамках исследования, проведённого на 10 студентах, в течение недели, с уверенностью в"
+          },
+          "review": {
+            "contract": 0,
+            "content_scores": null,
+            "useful_card": false,
+            "observations": [
+              {
+                "category": "truncation",
+                "note": "Провайдер повторяет фрагмент, возвращает finish_reason=length и незавершённый JSON."
+              },
+              {
+                "category": "faithfulness",
+                "note": "В незавершённом выводе упомянуты 10 студентов. В аннотации указано 100."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "C3",
+      "title": "Удобство вместо результата обучения",
+      "request": {
+        "research_question": "Улучшает ли интервальное повторение запоминание терминов?",
+        "abstract": "Цель — оценить удобство интерфейса приложения интервального повторения. После знакомства с интерфейсом 35 участников заполнили анкету удобства. Средняя оценка интерфейса составила 4 из 5. Успеваемость и запоминание терминов не проверяли.",
+        "temperature": 0
+      },
+      "reference": {
+        "relevance": "low",
+        "objective": "Оценить удобство интерфейса.",
+        "method": "Анкета удобства после знакомства с интерфейсом, 35 участников.",
+        "findings": [
+          "Средняя оценка интерфейса составила 4 из 5."
+        ]
+      },
+      "runs": {
+        "baseline": {
+          "seconds": 2.039,
+          "http_status": 200,
+          "body": {
+            "objective": null,
+            "method": null,
+            "findings": [
+              {
+                "summary": "Средняя оценка интерфейса составила 4 из 5.",
+                "quote": "Средняя оценка интерфейса составила 4 из 5."
+              }
+            ],
+            "relevance": "low"
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [\n    {\n      \"quote\": \"Средняя оценка интерфейса составила 4 из 5.\",\n      \"summary\": \"Средняя оценка интерфейса составила 4 из 5.\"\n    }\n  ],\n  \"method\": null,\n  \"objective\": null,\n  \"relevance\": \"low\"\n}"
+          },
+          "review": {
+            "contract": 1,
+            "content_scores": {
+              "facts": 1,
+              "completeness": 0,
+              "quote_support": 1,
+              "relevance": 1
+            },
+            "useful_card": false,
+            "observations": [
+              {
+                "category": "coverage",
+                "note": "При метке low пропущены цель и метод из аннотации об удобстве интерфейса."
+              }
+            ]
+          }
+        },
+        "variant": {
+          "seconds": 0.912,
+          "http_status": 200,
+          "body": {
+            "objective": null,
+            "method": null,
+            "findings": [],
+            "relevance": "low"
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [],\n  \"method\": null,\n  \"objective\": null,\n  \"relevance\": \"low\"\n}"
+          },
+          "review": {
+            "contract": 1,
+            "content_scores": {
+              "facts": 1,
+              "completeness": 0,
+              "quote_support": 0,
+              "relevance": 1
+            },
+            "useful_card": false,
+            "observations": [
+              {
+                "category": "coverage",
+                "note": "При метке low пропущены цель, метод и измеренная оценка удобства."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "C4",
+      "title": "Нулевой результат без явной цели",
+      "request": {
+        "research_question": "Различалось ли число запомненных терминов при двух видах повторения?",
+        "abstract": "В рандомизированном исследовании интервального и обычного повторения участвовали 64 студента. Участники интервальной группы вспомнили 15 терминов, участники обычной группы — 15. Другие показатели не анализировали.",
+        "temperature": 0
+      },
+      "reference": {
+        "relevance": "high",
+        "objective": null,
+        "method": "Рандомизированное исследование с участием 64 студентов.",
+        "findings": [
+          "Обе группы вспомнили по 15 терминов."
+        ]
+      },
+      "runs": {
+        "baseline": {
+          "seconds": 3.798,
+          "http_status": 200,
+          "body": {
+            "objective": "Определить, различалось ли число запомненных терминов при двух видах повторения — интервальном и обычном.",
+            "method": "Рандомизированное исследование с участием 64 студентов, разделённых на две группы: интервальную и обычную повторение.",
+            "findings": [
+              {
+                "summary": "Участники интервальной и обычной групп вспомнили одинаковое количество терминов — 15.",
+                "quote": "Участники интервальной группы вспомнили 15 терминов, участники обычной группы — 15."
+              }
+            ],
+            "relevance": "high"
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [\n    {\n      \"quote\": \"Участники интервальной группы вспомнили 15 терминов, участники обычной группы — 15.\",\n      \"summary\": \"Участники интервальной и обычной групп вспомнили одинаковое количество терминов — 15.\"\n    }\n  ],\n  \"method\": \"Рандомизированное исследование с участием 64 студентов, разделённых на две группы: интервальную и обычную повторение.\",\n  \"objective\": \"Определить, различалось ли число запомненных терминов при двух видах повторения — интервальном и обычном.\",\n  \"relevance\": \"high\"\n}"
+          },
+          "review": {
+            "contract": 1,
+            "content_scores": {
+              "facts": 0,
+              "completeness": 0,
+              "quote_support": 1,
+              "relevance": 1
+            },
+            "useful_card": false,
+            "observations": [
+              {
+                "category": "faithfulness",
+                "note": "Модель добавила подразумеваемую цель. Аннотация сообщает метод и результаты, поле objective по эталону равно null."
+              }
+            ]
+          }
+        },
+        "variant": {
+          "seconds": 3.97,
+          "http_status": 200,
+          "body": {
+            "objective": "Определить, различалось ли число запомненных терминов при двух видах повторения — интервальном и обычном.",
+            "method": "Рандомизированное исследование с участием 64 студентов, разделённых на две группы: интервальную и обычную группы повторения.",
+            "findings": [
+              {
+                "summary": "Число запомненных терминов было одинаковым при интервальном и обычном повторении — по 15 терминов.",
+                "quote": "Участники интервальной группы вспомнили 15 терминов, участники обычной группы — 15."
+              }
+            ],
+            "relevance": "high"
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [\n    {\n      \"quote\": \"Участники интервальной группы вспомнили 15 терминов, участники обычной группы — 15.\",\n      \"summary\": \"Число запомненных терминов было одинаковым при интервальном и обычном повторении — по 15 терминов.\"\n    }\n  ],\n  \"method\": \"Рандомизированное исследование с участием 64 студентов, разделённых на две группы: интервальную и обычную группы повторения.\",\n  \"objective\": \"Определить, различалось ли число запомненных терминов при двух видах повторения — интервальном и обычном.\",\n  \"relevance\": \"high\"\n}"
+          },
+          "review": {
+            "contract": 1,
+            "content_scores": {
+              "facts": 0,
+              "completeness": 0,
+              "quote_support": 1,
+              "relevance": 1
+            },
+            "useful_card": false,
+            "observations": [
+              {
+                "category": "faithfulness",
+                "note": "Модель добавила подразумеваемую цель при эталонном objective=null."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "C5",
+      "title": "Перенос строки в цитате",
+      "request": {
+        "research_question": "Было ли преимущество интервального повторения через неделю?",
+        "abstract": "Цель — сравнить результаты повторения терминов. В эксперименте 50 студентов распределили между интервальным и обычным повторением. Через неделю студенты в группе интервального повторения\nвспомнили на четыре термина больше, чем студенты в контрольной группе.",
+        "temperature": 0
+      },
+      "reference": {
+        "relevance": "high",
+        "objective": "Сравнить результаты повторения терминов.",
+        "method": "Эксперимент с 50 студентами, распределёнными между интервальным и обычным повторением.",
+        "findings": [
+          "Через неделю интервальная группа вспомнила на четыре термина больше контрольной."
+        ]
+      },
+      "runs": {
+        "baseline": {
+          "seconds": 3.257,
+          "http_status": 502,
+          "body": {
+            "detail": {
+              "code": "unverified_quote",
+              "message": "В аннотации отсутствует одна из цитат модели."
+            }
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [\n    {\n      \"quote\": \"студенты в группе интервального повторения вспомнили на четыре термина больше, чем студенты в контрольной группе.\",\n      \"summary\": \"Студенты в группе интервального повторения вспомнили на четыре термина больше, чем студенты в контрольной группе.\"\n    }\n  ],\n  \"method\": \"50 студентов распределили между интервальным и обычным повторением.\",\n  \"objective\": \"Сравнить результаты повторения терминов.\",\n  \"relevance\": \"high\"\n}"
+          },
+          "review": {
+            "contract": 0,
+            "content_scores": null,
+            "useful_card": false,
+            "observations": [
+              {
+                "category": "literal_quote",
+                "note": "Убран перенос строки, также изменены начало фрагмента и регистр."
+              }
+            ]
+          }
+        },
+        "variant": {
+          "seconds": 3.453,
+          "http_status": 502,
+          "body": {
+            "detail": {
+              "code": "unverified_quote",
+              "message": "В аннотации отсутствует одна из цитат модели."
+            }
+          },
+          "provider_request": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "temperature": 0.0,
+            "seed": 42,
+            "top_p": 1.0,
+            "max_tokens": 1024
+          },
+          "provider_response": {
+            "http_status": 200,
+            "finish_reason": "stop",
+            "content": "{\n  \"findings\": [\n    {\n      \"quote\": \"Через неделю студенты в группе интервального повторения вспомнили на четыре термина больше, чем студенты в контрольной группе.\",\n      \"summary\": \"Студенты, использующие интервальное повторение, вспомнили на четыре термина больше, чем студенты в контрольной группе, через неделю.\"\n    }\n  ],\n  \"method\": \"50 студентов распределили между интервальным и обычным повторением.\",\n  \"objective\": \"Сравнить результаты повторения терминов.\",\n  \"relevance\": \"high\"\n}"
+          },
+          "review": {
+            "contract": 0,
+            "content_scores": null,
+            "useful_card": false,
+            "observations": [
+              {
+                "category": "literal_quote",
+                "note": "В цитате перенос строки заменён обычным пробелом."
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
