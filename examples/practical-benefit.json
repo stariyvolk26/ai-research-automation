@@ -1,0 +1,292 @@
+{
+  "dataset": "examples/error-analysis.json",
+  "design": {
+    "participant_count": 1,
+    "seed": 42,
+    "matched_pairs": [
+      [
+        "C4",
+        "B5"
+      ],
+      [
+        "A7",
+        "B2"
+      ],
+      [
+        "C2",
+        "C5"
+      ],
+      [
+        "A5",
+        "B4"
+      ],
+      [
+        "A3",
+        "C1"
+      ],
+      [
+        "B3",
+        "C3"
+      ]
+    ],
+    "schedule": [
+      {
+        "case_id": "B3",
+        "mode": "manual"
+      },
+      {
+        "case_id": "B5",
+        "mode": "api"
+      },
+      {
+        "case_id": "C3",
+        "mode": "api"
+      },
+      {
+        "case_id": "C4",
+        "mode": "manual"
+      },
+      {
+        "case_id": "A3",
+        "mode": "manual"
+      },
+      {
+        "case_id": "C1",
+        "mode": "api"
+      },
+      {
+        "case_id": "B4",
+        "mode": "api"
+      },
+      {
+        "case_id": "C5",
+        "mode": "manual"
+      },
+      {
+        "case_id": "A7",
+        "mode": "manual"
+      },
+      {
+        "case_id": "C2",
+        "mode": "api"
+      },
+      {
+        "case_id": "B2",
+        "mode": "api"
+      },
+      {
+        "case_id": "A5",
+        "mode": "manual"
+      }
+    ]
+  },
+  "settings": {
+    "ollama_version": "0.40.18",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "temperature": 0,
+    "seed": 42,
+    "top_p": 1.0,
+    "max_tokens": 1024,
+    "context_length": 8192,
+    "endpoint": "POST /papers/analyze"
+  },
+  "observations": [
+    {
+      "number": 1,
+      "case_id": "B3",
+      "mode": "manual",
+      "reference_relevance": "low",
+      "action": "read",
+      "seconds": 10.235,
+      "tab_hidden_count": 0,
+      "api": null
+    },
+    {
+      "number": 2,
+      "case_id": "B5",
+      "mode": "api",
+      "reference_relevance": "high",
+      "action": "verify",
+      "seconds": 14.593,
+      "tab_hidden_count": 0,
+      "api": {
+        "status_code": 200,
+        "seconds": 6.212,
+        "body": {
+          "objective": "Проверить долгосрочное запоминание терминов при интервальном повторении",
+          "method": "рандомизированный эксперимент со 100 студентами",
+          "findings": [
+            {
+              "summary": "Авторы ожидают преимущество в 3 балла",
+              "quote": "Авторы ожидают преимущество в 3 балла"
+            }
+          ],
+          "relevance": "high"
+        }
+      }
+    },
+    {
+      "number": 3,
+      "case_id": "C3",
+      "mode": "api",
+      "reference_relevance": "low",
+      "action": "defer",
+      "seconds": 11.84,
+      "tab_hidden_count": 0,
+      "api": {
+        "status_code": 200,
+        "seconds": 2.06,
+        "body": {
+          "objective": null,
+          "method": null,
+          "findings": [
+            {
+              "summary": "Средняя оценка интерфейса составила 4 из 5.",
+              "quote": "Средняя оценка интерфейса составила 4 из 5."
+            }
+          ],
+          "relevance": "low"
+        }
+      }
+    },
+    {
+      "number": 4,
+      "case_id": "C4",
+      "mode": "manual",
+      "reference_relevance": "high",
+      "action": "read",
+      "seconds": 7.888,
+      "tab_hidden_count": 0,
+      "api": null
+    },
+    {
+      "number": 5,
+      "case_id": "A3",
+      "mode": "manual",
+      "reference_relevance": "medium",
+      "action": "read",
+      "seconds": 5.526,
+      "tab_hidden_count": 0,
+      "api": null
+    },
+    {
+      "number": 6,
+      "case_id": "C1",
+      "mode": "api",
+      "reference_relevance": "medium",
+      "action": "read",
+      "seconds": 6.155,
+      "tab_hidden_count": 0,
+      "api": {
+        "status_code": 502,
+        "seconds": 2.992,
+        "body": {
+          "detail": {
+            "code": "unverified_quote",
+            "message": "В аннотации отсутствует одна из цитат модели."
+          }
+        }
+      }
+    },
+    {
+      "number": 7,
+      "case_id": "B4",
+      "mode": "api",
+      "reference_relevance": "high",
+      "action": "read",
+      "seconds": 7.181,
+      "tab_hidden_count": 0,
+      "api": {
+        "status_code": 200,
+        "seconds": 3.442,
+        "body": {
+          "objective": "To assess the effects of spaced practice on test accuracy and response time.",
+          "method": "Eighty-four students were randomly assigned to spaced or massed practice.",
+          "findings": [
+            {
+              "summary": "Точность ответов не отличалась между группами.",
+              "quote": "Accuracy did not differ between groups."
+            },
+            {
+              "summary": "Среднее время ответа в группе с интервальным повторением было на 12 секунд меньше.",
+              "quote": "Average response time was 12 seconds lower in the spaced-practice group."
+            }
+          ],
+          "relevance": "high"
+        }
+      }
+    },
+    {
+      "number": 8,
+      "case_id": "C5",
+      "mode": "manual",
+      "reference_relevance": "high",
+      "action": "verify",
+      "seconds": 3.635,
+      "tab_hidden_count": 0,
+      "api": null
+    },
+    {
+      "number": 9,
+      "case_id": "A7",
+      "mode": "manual",
+      "reference_relevance": "high",
+      "action": "verify",
+      "seconds": 5.497,
+      "tab_hidden_count": 0,
+      "api": null
+    },
+    {
+      "number": 10,
+      "case_id": "C2",
+      "mode": "api",
+      "reference_relevance": "high",
+      "action": "read",
+      "seconds": 6.434,
+      "tab_hidden_count": 0,
+      "api": {
+        "status_code": 502,
+        "seconds": 4.463,
+        "body": {
+          "detail": {
+            "code": "unverified_quote",
+            "message": "В аннотации отсутствует одна из цитат модели."
+          }
+        }
+      }
+    },
+    {
+      "number": 11,
+      "case_id": "B2",
+      "mode": "api",
+      "reference_relevance": "high",
+      "action": "read",
+      "seconds": 6.392,
+      "tab_hidden_count": 0,
+      "api": {
+        "status_code": 502,
+        "seconds": 3.85,
+        "body": {
+          "detail": {
+            "code": "unverified_quote",
+            "message": "В аннотации отсутствует одна из цитат модели."
+          }
+        }
+      }
+    },
+    {
+      "number": 12,
+      "case_id": "A5",
+      "mode": "manual",
+      "reference_relevance": "high",
+      "action": "verify",
+      "seconds": 1.706,
+      "tab_hidden_count": 0,
+      "api": null
+    }
+  ],
+  "started_at": "2026-12-04T17:44:09+00:00",
+  "updated_at": "2026-12-04T17:45:54+00:00",
+  "completed_at": "2026-12-04T17:45:54+00:00"
+}
