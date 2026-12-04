@@ -1,0 +1,12 @@
+Задание - Итерации и анализ ошибок
+Максим Волков, группа N
+
+Проект «AI-система автоматизации научных исследований».
+
+Добавил скрипт, который загружает проверочный набор из JSON, отправляет каждый пример в POST /papers/analyze и записывает ответы в таблицу CSV со столбцами «запрос» и «результат». В контрольном прогоне API вернул 12 карточек и 5 ошибок сверки цитат на 17 запросов.
+
+Репозиторий - https://github.com/stariyvolk26/ai-research-automation
+Коммит с реализацией - https://github.com/stariyvolk26/ai-research-automation/commit/51dbe84502e92d69598bfae249ad8d479ca683d3
+Скрипт проверки - https://github.com/stariyvolk26/ai-research-automation/blob/51dbe84502e92d69598bfae249ad8d479ca683d3/scripts/evaluate.py
+Проверочный набор - https://github.com/stariyvolk26/ai-research-automation/blob/51dbe84502e92d69598bfae249ad8d479ca683d3/examples/error-analysis.json
+Таблица с результатами - https://github.com/stariyvolk26/ai-research-automation/blob/51dbe84502e92d69598bfae249ad8d479ca683d3/examples/iteration-results.csv

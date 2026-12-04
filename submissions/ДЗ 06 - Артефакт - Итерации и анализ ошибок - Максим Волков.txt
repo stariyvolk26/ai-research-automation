@@ -1,0 +1,11 @@
+Артефакт - Итерации и анализ ошибок
+Максим Волков, группа N
+
+Проект «AI-система автоматизации научных исследований».
+
+Сравнил два прогона на 17 примерах до и после уточнения правила цитирования. Выделил проблемы с цитатами, фактами, полнотой разбора и релевантностью. После изменения число пригодных для отбора карточек снизилось с 5 до 2, поэтому сохранил исходную инструкцию модели.
+
+Репозиторий - https://github.com/stariyvolk26/ai-research-automation
+Коммит с артефактом - https://github.com/stariyvolk26/ai-research-automation/commit/01061bd180decbb266a2456dbf8237299ddc3112
+Отчёт об анализе ошибок - https://github.com/stariyvolk26/ai-research-automation/blob/01061bd180decbb266a2456dbf8237299ddc3112/ERROR_ANALYSIS.md
+Запросы, ответы и оценки - https://github.com/stariyvolk26/ai-research-automation/blob/01061bd180decbb266a2456dbf8237299ddc3112/examples/error-analysis.json

@@ -1,0 +1,10 @@
+Артефакт - Выбор модели для AI-систем
+Максим Волков, группа N
+
+Проект «AI-система автоматизации научных исследований».
+
+Сформулировал требования к локальному запуску, памяти, языкам и формату ответа. Сравнил Qwen3 4B, Qwen2.5 7B и Gemma 3 4B по открытым источникам. Для прототипа выбрал Qwen3 4B Instruct 2507. На GTX 1070 модель целиком разместилась в видеопамяти и вернула карточку по схеме в контрольном запросе.
+
+Репозиторий - https://github.com/stariyvolk26/ai-research-automation
+Коммит с артефактом - https://github.com/stariyvolk26/ai-research-automation/commit/643838e7ac29dde123ae00550a43aae010e83173
+Сравнение моделей и обоснование выбора - https://github.com/stariyvolk26/ai-research-automation/blob/643838e7ac29dde123ae00550a43aae010e83173/MODEL_SELECTION.md

@@ -1,0 +1,11 @@
+Артефакт - Декомпозиция AI-системы для оценки
+Максим Волков, группа N
+
+Проект «AI-система автоматизации научных исследований».
+
+Описал задачи модуля разбора аннотаций, компоненты системы и поля карточки статьи. Определил, что проверять на каждом этапе, и выделил генерацию модели для регулярной оценки.
+
+Репозиторий - https://github.com/stariyvolk26/ai-research-automation
+PR с решением - https://github.com/stariyvolk26/ai-research-automation/pull/2
+Коммит с артефактом - https://github.com/stariyvolk26/ai-research-automation/commit/0c80c1aa7d4b69792ac9122a5556f3ef58cd2798
+Декомпозиция системы - https://github.com/stariyvolk26/ai-research-automation/blob/0c80c1aa7d4b69792ac9122a5556f3ef58cd2798/EVALUATION.md
