@@ -7,8 +7,8 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from httpx import AsyncClient, Timeout
 
-from .llm import Settings, analyze_abstract
-from .schemas import AnalyzeRequest, ErrorResponse, PaperAnalysis
+from .llm import Settings, analyze_abstract, analyze_abstract_sgr
+from .schemas import AnalyzeRequest, ErrorResponse, PaperAnalysis, SGRPaperAnalysis
 
 
 RESEARCH_QUESTION = "Помогает ли интервальное повторение запоминать термины?"
@@ -71,19 +71,27 @@ async def invalid_request(_: Request, exc: RequestValidationError) -> JSONRespon
     return JSONResponse(status_code=422, content={"detail": errors})
 
 
-@app.post(
-    "/papers/analyze",
-    summary="Подготовить карточку статьи",
-    responses={
-        400: {"description": "Некорректная кодировка тела запроса"},
-        502: {"model": ErrorResponse, "description": "Ошибка модели, формата ответа или цитаты"},
-        503: {"model": ErrorResponse, "description": "Сервер модели недоступен"},
-        504: {"model": ErrorResponse, "description": "Тайм-аут ответа модели"},
-    },
-)
+ANALYSIS_ERRORS = {
+    400: {"description": "Некорректная кодировка тела запроса"},
+    502: {"model": ErrorResponse, "description": "Ошибка модели, формата ответа или цитаты"},
+    503: {"model": ErrorResponse, "description": "Сервер модели недоступен"},
+    504: {"model": ErrorResponse, "description": "Тайм-аут ответа модели"},
+}
+
+
+@app.post("/papers/analyze", summary="Подготовить карточку статьи", responses=ANALYSIS_ERRORS)
 async def analyze_paper(
     payload: Annotated[AnalyzeRequest, Body(openapi_examples=REQUEST_EXAMPLES)],
     request: Request,
 ) -> PaperAnalysis:
     """Извлекает сведения из аннотации и оценивает её связь с вопросом исследователя."""
     return await analyze_abstract(payload, request.app.state.llm_client, request.app.state.settings)
+
+
+@app.post("/papers/analyze/sgr", summary="Подготовить карточку с обоснованием", responses=ANALYSIS_ERRORS)
+async def analyze_paper_sgr(
+    payload: Annotated[AnalyzeRequest, Body(openapi_examples=REQUEST_EXAMPLES)],
+    request: Request,
+) -> SGRPaperAnalysis:
+    """Показывает извлечённые сведения и сопоставление с вопросом перед итоговой меткой."""
+    return await analyze_abstract_sgr(payload, request.app.state.llm_client, request.app.state.settings)

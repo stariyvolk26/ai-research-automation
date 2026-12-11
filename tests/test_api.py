@@ -54,6 +54,20 @@ class PaperAnalysisTests(unittest.IsolatedAsyncioTestCase):
             json={"choices": [{"finish_reason": self.finish_reason, "message": {"content": content}}]},
         )
 
+    def sgr_selection(self) -> dict:
+        return {
+            "evidence": {
+                "goal": 1,
+                "method": 2,
+                "results": [3],
+            },
+            "question_match": {
+                "explanation": "В аннотации есть результат по запоминанию терминов.",
+                "source_id": 3,
+            },
+            "relevance": "high",
+        }
+
     async def test_sends_temperature_and_strict_schema(self) -> None:
         self.payload["temperature"] = 0.7
         response = await self.client.post("/papers/analyze", json=self.payload)
@@ -142,3 +156,90 @@ class PaperAnalysisTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual((opening, closing), ("<paper_input>", "</paper_input>"))
         self.assertNotIn("<", source)
         self.assertEqual(json.loads(source), {"research_question": request.research_question, "abstract": request.abstract})
+
+    async def test_sgr_uses_a_schema_with_three_stages(self) -> None:
+        self.payload["temperature"] = 0.3
+        self.content = json.dumps(self.sgr_selection())
+        response = await self.client.post("/papers/analyze/sgr", json=self.payload)
+
+        self.assertEqual(response.status_code, 200)
+        card = response.json()
+        self.assertEqual(list(card), ["evidence", "question_match", "relevance"])
+        self.assertEqual(card["evidence"]["findings"], [self.card["findings"][0]["quote"]])
+        self.assertEqual(card["question_match"]["quote"], self.card["findings"][0]["quote"])
+        self.assertEqual(card["relevance"], "high")
+        sent = json.loads(self.requests[0].content)
+        self.assertEqual(sent["temperature"], 0.3)
+        fragments = json.loads(sent["messages"][1]["content"].splitlines()[1])["abstract"]
+        self.assertEqual([fragment["id"] for fragment in fragments], [1, 2, 3])
+        self.assertEqual(" ".join(fragment["text"] for fragment in fragments), self.payload["abstract"])
+        self.assertEqual(card["evidence"]["objective"], fragments[0]["text"])
+        self.assertEqual(card["evidence"]["method"], fragments[1]["text"])
+        schema_options = sent["response_format"]["json_schema"]
+        self.assertEqual(sent["response_format"]["type"], "json_schema")
+        self.assertEqual(schema_options["name"], "sgr_evidence_selection")
+        self.assertIs(schema_options["strict"], True)
+        self.assertEqual(schema_options["schema"]["required"], ["evidence", "question_match", "relevance"])
+
+    async def test_sgr_preserves_line_break_in_quote_and_supports_null(self) -> None:
+        quote = "Через неделю участники\nвспомнили больше терминов."
+        self.payload["abstract"] = f"Опубликованы результаты исследования. {quote}"
+        del self.payload["temperature"]
+        selection = self.sgr_selection()
+        selection["evidence"] = {
+            "goal": None,
+            "method": None,
+            "results": [2],
+        }
+        selection["question_match"]["source_id"] = 2
+        self.content = json.dumps(selection)
+        response = await self.client.post("/papers/analyze/sgr", json=self.payload)
+
+        self.assertEqual(response.status_code, 200)
+        evidence = response.json()["evidence"]
+        self.assertIsNone(evidence["objective"])
+        self.assertIsNone(evidence["method"])
+        self.assertEqual(evidence["findings"], [quote])
+        self.assertEqual(json.loads(self.requests[0].content)["temperature"], 0.0)
+
+    async def test_sgr_explanation_length_limit(self) -> None:
+        for length, expected_status in ((400, 200), (401, 502)):
+            with self.subTest(length=length):
+                selection = self.sgr_selection()
+                explanation = "а" * length
+                selection["question_match"]["explanation"] = explanation
+                self.content = json.dumps(selection)
+
+                response = await self.client.post("/papers/analyze/sgr", json=self.payload)
+
+                self.assertEqual(response.status_code, expected_status)
+                if expected_status == 200:
+                    self.assertEqual(response.json()["question_match"]["explanation"], explanation)
+                else:
+                    self.assertEqual(response.json()["detail"]["code"], "invalid_llm_response")
+
+    async def test_sgr_rejects_missing_stage_and_extra_fields(self) -> None:
+        selection = self.sgr_selection()
+        for invalid in ({key: value for key, value in selection.items() if key != "question_match"},
+                        selection | {"relevance": "excellent"}, selection | {"extra": "text"},
+                        selection | {"evidence": selection["evidence"] | {"method": 0}}):
+            with self.subTest(fields=list(invalid)):
+                self.content = json.dumps(invalid)
+                response = await self.client.post("/papers/analyze/sgr", json=self.payload)
+                self.assertEqual(response.status_code, 502)
+                self.assertEqual(response.json()["detail"]["code"], "invalid_llm_response")
+
+    async def test_sgr_rejects_missing_source_in_each_stage(self) -> None:
+        for field in ("goal", "method", "results", "question_match"):
+            with self.subTest(field=field):
+                selection = self.sgr_selection()
+                if field == "question_match":
+                    selection["question_match"]["source_id"] = 99
+                elif field == "results":
+                    selection["evidence"]["results"][0] = 99
+                else:
+                    selection["evidence"][field] = 99
+                self.content = json.dumps(selection)
+                response = await self.client.post("/papers/analyze/sgr", json=self.payload)
+                self.assertEqual(response.status_code, 502)
+                self.assertEqual(response.json()["detail"]["code"], "unverified_quote")
