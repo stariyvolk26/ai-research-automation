@@ -137,3 +137,4 @@ Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8000/papers/analyze' `
 ## Артефакты модуля Prompt Engineering
 
 - [Эксперимент по проектированию базового промпта](PROMPT_EXPERIMENT.md)
+- [Модель угроз и защитные меры](THREAT_MODEL.md)
