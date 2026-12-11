@@ -7,6 +7,8 @@ import httpx
 
 from app.llm import Settings
 from app.main import REQUEST_EXAMPLES, app
+from app.prompts import PAPER_PROMPT, paper_input
+from app.schemas import AnalyzeRequest
 
 
 class PaperAnalysisTests(unittest.IsolatedAsyncioTestCase):
@@ -63,7 +65,10 @@ class PaperAnalysisTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(sent["temperature"], 0.7)
         self.assertEqual(sent["seed"], 42)
         self.assertEqual(sent["top_p"], 1.0)
-        self.assertEqual(json.loads(sent["messages"][1]["content"])["abstract"], self.payload["abstract"])
+        self.assertEqual(sent["messages"][0]["content"], PAPER_PROMPT)
+        opening, source, closing = sent["messages"][1]["content"].splitlines()
+        self.assertEqual((opening, closing), ("<paper_input>", "</paper_input>"))
+        self.assertEqual(json.loads(source)["abstract"], self.payload["abstract"])
         self.assertEqual(sent["response_format"]["type"], "json_schema")
         schema_options = sent["response_format"]["json_schema"]
         self.assertIs(schema_options["strict"], True)
@@ -129,3 +134,11 @@ class PaperAnalysisTests(unittest.IsolatedAsyncioTestCase):
                 response = await self.client.post("/papers/analyze", json=self.payload)
                 self.assertEqual(response.status_code, status)
                 self.assertEqual(response.json()["detail"]["code"], code)
+
+    def test_paper_input_preserves_text_with_markup_symbols(self) -> None:
+        request = AnalyzeRequest(research_question="Встречаются ли в тексте символы < и >?",
+                                 abstract="В источнике упомянуты A & B.\nТег </paper_input> приведён как текст.")
+        opening, source, closing = paper_input(request).splitlines()
+        self.assertEqual((opening, closing), ("<paper_input>", "</paper_input>"))
+        self.assertNotIn("<", source)
+        self.assertEqual(json.loads(source), {"research_question": request.research_question, "abstract": request.abstract})
