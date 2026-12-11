@@ -10,6 +10,7 @@ def require_nonblank(value: str) -> str:
 
 
 Text = Annotated[str, StringConstraints(min_length=1), AfterValidator(require_nonblank)]
+Relevance = Literal["high", "medium", "low"]
 
 
 class AnalyzeRequest(BaseModel):
@@ -39,9 +40,58 @@ class PaperAnalysis(BaseModel):
     objective: Text | None = Field(description="Цель исследования или null, если она не указана.")
     method: Text | None = Field(description="Метод исследования или null, если он не описан.")
     findings: list[Finding] = Field(max_length=3, description="До трёх результатов с цитатами.")
-    relevance: Literal["high", "medium", "low"] = Field(
+    relevance: Relevance = Field(
         description="Прямая, частичная или слабая связь аннотации с вопросом.",
     )
+
+
+SourceId = Annotated[int, Field(ge=1)]
+
+
+class SelectedEvidence(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    goal: SourceId | None = Field(description="Номер фрагмента с явно сформулированной целью либо null.")
+    method: SourceId | None = Field(description="Номер фрагмента с описанием метода либо null.")
+    results: list[SourceId] = Field(max_length=3, description="Номера фрагментов с полученными результатами.")
+
+
+class SelectedQuestionMatch(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    explanation: Text = Field(max_length=400, description="Краткое сопоставление аннотации с вопросом.")
+    source_id: SourceId = Field(description="Номер фрагмента, поясняющего совпадение или различие.")
+
+
+class SGRSelection(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    evidence: SelectedEvidence = Field(description="Сначала извлеки сведения из аннотации.")
+    question_match: SelectedQuestionMatch = Field(description="Затем сопоставь сведения с исследовательским вопросом.")
+    relevance: Relevance = Field(description="В конце выбери метку по результату сопоставления.")
+
+
+class PaperEvidence(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    objective: Text | None = Field(description="Фрагмент с явно сформулированной целью либо null.")
+    method: Text | None = Field(description="Фрагмент с описанием проведённого или запланированного метода либо null.")
+    findings: list[Text] = Field(max_length=3, description="До трёх дословных фрагментов с результатами.")
+
+
+class RelevanceComparison(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    explanation: Text = Field(max_length=400, description="Краткое сопоставление аннотации с вопросом.")
+    quote: Text = Field(description="Дословный фрагмент аннотации для сверки сопоставления.")
+
+
+class SGRPaperAnalysis(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    evidence: PaperEvidence = Field(description="Сначала извлеки проверяемые сведения из аннотации.")
+    question_match: RelevanceComparison = Field(description="Затем сопоставь сведения с исследовательским вопросом.")
+    relevance: Relevance = Field(description="В конце выбери метку по результату сопоставления.")
 
 
 class ErrorDetail(BaseModel):

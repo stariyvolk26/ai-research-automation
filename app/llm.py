@@ -1,12 +1,22 @@
 import logging
+from collections.abc import Iterable
+from functools import cache
+from typing import TypeVar
 
 import httpx
 from fastapi import HTTPException
 from pydantic import AnyHttpUrl, BaseModel, Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from .prompts import PAPER_PROMPT, paper_input
-from .schemas import AnalyzeRequest, PaperAnalysis
+from .prompts import PAPER_PROMPT, SGR_PROMPT, abstract_fragments, paper_input, sgr_input
+from .schemas import (
+    AnalyzeRequest,
+    PaperAnalysis,
+    PaperEvidence,
+    RelevanceComparison,
+    SGRPaperAnalysis,
+    SGRSelection,
+)
 
 
 class Settings(BaseSettings):
@@ -36,33 +46,39 @@ class ChatCompletion(BaseModel):
     choices: list[CompletionChoice] = Field(min_length=1)
 
 
-RESPONSE_FORMAT = {
-    "type": "json_schema",
-    "json_schema": {
-        "name": "paper_analysis",
-        "strict": True,
-        "schema": PaperAnalysis.model_json_schema(),
-    },
-}
-
 logger = logging.getLogger(__name__)
+Analysis = TypeVar("Analysis", bound=BaseModel)
+
+
+@cache
+def response_format(name: str, schema: type[BaseModel]) -> dict:
+    return {
+        "type": "json_schema",
+        "json_schema": {"name": name, "strict": True, "schema": schema.model_json_schema()},
+    }
 
 
 def llm_error(status: int, code: str, message: str) -> HTTPException:
     return HTTPException(status_code=status, detail={"code": code, "message": message})
 
 
-async def analyze_abstract(
-    request: AnalyzeRequest, client: httpx.AsyncClient, settings: Settings
-) -> PaperAnalysis:
-    source = paper_input(request)
+async def complete_analysis(
+    request: AnalyzeRequest,
+    client: httpx.AsyncClient,
+    settings: Settings,
+    *,
+    prompt: str,
+    source: str,
+    schema: type[Analysis],
+    schema_name: str,
+) -> Analysis:
     try:
         response = await client.post(
             "chat/completions",
             json={
                 "model": settings.model,
                 "messages": [
-                    {"role": "system", "content": PAPER_PROMPT},
+                    {"role": "system", "content": prompt},
                     {"role": "user", "content": source},
                 ],
                 "temperature": request.temperature,
@@ -70,7 +86,7 @@ async def analyze_abstract(
                 "top_p": settings.top_p,
                 "max_tokens": 1024,
                 "stream": False,
-                "response_format": RESPONSE_FORMAT,
+                "response_format": response_format(schema_name, schema),
             },
         )
         response.raise_for_status()
@@ -86,11 +102,47 @@ async def analyze_abstract(
         choice = ChatCompletion.model_validate_json(response.content).choices[0]
         if choice.finish_reason != "stop" or choice.message.refusal or not choice.message.content:
             raise ValueError("Нет завершённого ответа модели.")
-        analysis = PaperAnalysis.model_validate_json(choice.message.content)
+        return schema.model_validate_json(choice.message.content)
     except ValueError as exc:
         raise llm_error(502, "invalid_llm_response", "Ответ модели не прошёл проверку схемы.") from exc
 
-    if any(finding.quote not in request.abstract for finding in analysis.findings):
+
+def verify_quotes(abstract: str, quotes: Iterable[str]) -> None:
+    if any(quote not in abstract for quote in quotes):
         raise llm_error(502, "unverified_quote", "В аннотации отсутствует одна из цитат модели.")
 
+
+async def analyze_abstract(request: AnalyzeRequest, client: httpx.AsyncClient, settings: Settings) -> PaperAnalysis:
+    analysis = await complete_analysis(
+        request, client, settings, prompt=PAPER_PROMPT, source=paper_input(request),
+        schema=PaperAnalysis, schema_name="paper_analysis",
+    )
+    verify_quotes(request.abstract, (finding.quote for finding in analysis.findings))
     return analysis
+
+
+async def analyze_abstract_sgr(request: AnalyzeRequest, client: httpx.AsyncClient, settings: Settings) -> SGRPaperAnalysis:
+    fragments = abstract_fragments(request.abstract)
+    selection = await complete_analysis(
+        request, client, settings, prompt=SGR_PROMPT, source=sgr_input(request, fragments),
+        schema=SGRSelection, schema_name="sgr_evidence_selection",
+    )
+
+    def quote(source_id: int) -> str:
+        if source_id > len(fragments):
+            raise llm_error(502, "unverified_quote", "Выбранный фрагмент отсутствует в аннотации.")
+        return fragments[source_id - 1]
+
+    evidence = selection.evidence
+    return SGRPaperAnalysis(
+        evidence=PaperEvidence(
+            objective=quote(evidence.goal) if evidence.goal is not None else None,
+            method=quote(evidence.method) if evidence.method is not None else None,
+            findings=[quote(source_id) for source_id in evidence.results],
+        ),
+        question_match=RelevanceComparison(
+            explanation=selection.question_match.explanation,
+            quote=quote(selection.question_match.source_id),
+        ),
+        relevance=selection.relevance,
+    )
