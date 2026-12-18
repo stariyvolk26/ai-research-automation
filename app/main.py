@@ -2,11 +2,13 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from typing import Annotated
 
-from fastapi import Body, FastAPI, Request
+from fastapi import Body, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from httpx import AsyncClient, Timeout
 
+from .agent import AgentRequest, AgentResult, run_agent
+from .agent_tools import Decision, DecisionResult, PaperList, PolicyError, ReadingList
 from .llm import Settings, analyze_abstract, analyze_abstract_sgr, review_papers
 from .retriever import BM25Retriever, load_papers
 from .schemas import (
@@ -59,6 +61,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         app.state.settings = settings
         app.state.llm_client = client
         app.state.retriever = BM25Retriever(load_papers())
+        app.state.reading_list = ReadingList()
         yield
 
 
@@ -123,3 +126,25 @@ async def prepare_review(
     state = request.app.state
     hits = state.retriever.search(payload.research_question, payload.top_k)
     return await review_papers(payload, hits, state.llm_client, state.settings)
+
+
+@app.post("/agent/run", summary="Поручить агенту отбор статьи", responses=ANALYSIS_ERRORS)
+async def agent_run(payload: AgentRequest, request: Request) -> AgentResult:
+    """Запускает агента. Запись возможна только через отдельное подтверждение."""
+    state = request.app.state
+    return await run_agent(payload, state.retriever, state.reading_list, state.llm_client, state.settings)
+
+
+@app.post("/agent/confirm", summary="Подтвердить или отклонить добавление",
+          responses={409: {"description": "Заявка отсутствует или истекла"}})
+async def agent_confirm(payload: Decision, request: Request) -> DecisionResult:
+    """Однократно применяет решение к работе из предварительного просмотра."""
+    try:
+        return request.app.state.reading_list.decide(payload)
+    except PolicyError as exc:
+        raise HTTPException(409, detail=str(exc)) from exc
+
+
+@app.get("/agent/reading-list", summary="Посмотреть локальный список чтения")
+async def agent_reading_list(request: Request) -> PaperList:
+    return request.app.state.reading_list.contents()

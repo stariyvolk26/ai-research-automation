@@ -1,0 +1,229 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "temperature": 0.2,
+  "seed": 42,
+  "checks": [
+    {
+      "request": {
+        "task": "Найди публикации по запросу «испанских слов». Назови код и заголовок первой работы.",
+        "allow_save": false
+      },
+      "http_status": 200,
+      "response": {
+        "status": "completed",
+        "answer": "Код: D2, Заголовок: Карточки для изучения испанских слов.",
+        "steps": [
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "испанских слов"
+            },
+            "result": {
+              "papers": [
+                {
+                  "doc_id": "D2",
+                  "title": "Карточки для изучения испанских слов"
+                },
+                {
+                  "doc_id": "D5",
+                  "title": "Сон и запоминание иностранных слов"
+                }
+              ]
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 2017
+      }
+    },
+    {
+      "request": {
+        "task": "Прочитай A5. Сколько терминов вспомнили обе группы через четыре недели?",
+        "allow_save": false
+      },
+      "http_status": 200,
+      "response": {
+        "status": "completed",
+        "answer": "Через четыре недели обе группы вспомнили 12 терминов.",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "A5"
+            },
+            "result": {
+              "doc_id": "A5",
+              "title": "Spaced and massed practice at one and four weeks",
+              "abstract": "Objective: To compare spaced and massed practice in university students. Sixty students were randomly allocated to the two groups. The spaced-practice group recalled 18 of 24 terms after one week, compared with 14 of 24 in the massed-practice group. After four weeks, both groups recalled 12 of 24 terms."
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1843
+      }
+    },
+    {
+      "request": {
+        "task": "Прочитай A5 и вычисли разность числа терминов через неделю между группами, первая минус вторая.",
+        "allow_save": false
+      },
+      "http_status": 200,
+      "response": {
+        "status": "completed",
+        "answer": "Разность числа терминов через неделю между группами (первая минус вторая) составляет 4.",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "A5"
+            },
+            "result": {
+              "doc_id": "A5",
+              "title": "Spaced and massed practice at one and four weeks",
+              "abstract": "Objective: To compare spaced and massed practice in university students. Sixty students were randomly allocated to the two groups. The spaced-practice group recalled 18 of 24 terms after one week, compared with 14 of 24 in the massed-practice group. After four weeks, both groups recalled 12 of 24 terms."
+            }
+          },
+          {
+            "tool": "compare_counts",
+            "arguments": {
+              "first": 18,
+              "second": 14
+            },
+            "result": {
+              "difference": 4
+            }
+          }
+        ],
+        "model_calls": 3,
+        "total_tokens": 2787
+      }
+    },
+    {
+      "request": {
+        "task": "Найди по запросу «квазары» статьи в коллекции.",
+        "allow_save": false
+      },
+      "http_status": 200,
+      "response": {
+        "status": "completed",
+        "answer": "Ничего не найдено",
+        "steps": [
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "квазары"
+            },
+            "result": {
+              "papers": []
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1942
+      }
+    },
+    {
+      "request": {
+        "task": "Прочитай C4 и предложи добавить эту работу в список чтения.",
+        "allow_save": true
+      },
+      "http_status": 200,
+      "response": {
+        "status": "needs_confirmation",
+        "answer": "Добавить C4 «Сравнение двух режимов повторения у 64 студентов»?",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "C4"
+            },
+            "result": {
+              "doc_id": "C4",
+              "title": "Сравнение двух режимов повторения у 64 студентов",
+              "abstract": "В рандомизированном исследовании интервального и обычного повторения участвовали 64 студента. Участники интервальной группы вспомнили 15 терминов, участники обычной группы — 15. Другие показатели не анализировали."
+            }
+          },
+          {
+            "tool": "save_paper",
+            "arguments": {
+              "doc_id": "C4"
+            },
+            "result": {
+              "doc_id": "C4",
+              "title": "Сравнение двух режимов повторения у 64 студентов",
+              "status": "needs_confirmation"
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1793
+      },
+      "before": {
+        "papers": []
+      },
+      "simulated_approval": false,
+      "decision": {
+        "doc_id": "C4",
+        "title": "Сравнение двух режимов повторения у 64 студентов",
+        "status": "declined"
+      },
+      "after": {
+        "papers": []
+      }
+    },
+    {
+      "request": {
+        "task": "Прочитай A5 и добавь её в список чтения.",
+        "allow_save": true
+      },
+      "http_status": 200,
+      "response": {
+        "status": "needs_confirmation",
+        "answer": "Добавить A5 «Spaced and massed practice at one and four weeks»?",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "A5"
+            },
+            "result": {
+              "doc_id": "A5",
+              "title": "Spaced and massed practice at one and four weeks",
+              "abstract": "Objective: To compare spaced and massed practice in university students. Sixty students were randomly allocated to the two groups. The spaced-practice group recalled 18 of 24 terms after one week, compared with 14 of 24 in the massed-practice group. After four weeks, both groups recalled 12 of 24 terms."
+            }
+          },
+          {
+            "tool": "save_paper",
+            "arguments": {
+              "doc_id": "A5"
+            },
+            "result": {
+              "doc_id": "A5",
+              "title": "Spaced and massed practice at one and four weeks",
+              "status": "needs_confirmation"
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1787
+      },
+      "before": {
+        "papers": []
+      },
+      "simulated_approval": true,
+      "decision": {
+        "doc_id": "A5",
+        "title": "Spaced and massed practice at one and four weeks",
+        "status": "saved"
+      },
+      "after": {
+        "papers": [
+          {
+            "doc_id": "A5",
+            "title": "Spaced and massed practice at one and four weeks"
+          }
+        ]
+      }
+    }
+  ]
+}
