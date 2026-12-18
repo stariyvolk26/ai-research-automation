@@ -101,3 +101,52 @@ class ErrorDetail(BaseModel):
 
 class ErrorResponse(BaseModel):
     detail: ErrorDetail
+
+
+class SearchRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    research_question: Text = Field(max_length=500, description="Вопрос для поиска по коллекции.")
+    top_k: int = Field(default=3, ge=1, le=5, description="Максимальное число источников.")
+
+
+class ReviewRequest(SearchRequest):
+    temperature: float = Field(default=0.0, ge=0, le=2, allow_inf_nan=False)
+
+
+class Paper(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+
+    doc_id: Text = Field(max_length=64)
+    title: Text = Field(max_length=300)
+    abstract: Text = Field(max_length=5000)
+
+
+class SearchHit(Paper):
+    score: float = Field(gt=0, allow_inf_nan=False, description="Баллы BM25 для данного запроса.")
+
+
+class SearchResponse(BaseModel):
+    sources: list[SearchHit] = Field(description="Найденные работы в порядке убывания баллов.")
+
+
+class ReviewEvidence(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    doc_id: Text = Field(max_length=64)
+    fragment_id: SourceId
+    summary: Text = Field(max_length=400)
+
+
+class ReviewSelection(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    findings: list[ReviewEvidence] = Field(max_length=5)
+
+
+class ReviewFinding(ReviewEvidence):
+    quote: Text = Field(description="Дословный фрагмент выбранного источника.")
+
+
+class ReviewResponse(SearchResponse):
+    findings: list[ReviewFinding] = Field(max_length=5)

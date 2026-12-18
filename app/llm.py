@@ -1,3 +1,4 @@
+import json
 import logging
 from collections.abc import Iterable
 from functools import cache
@@ -8,12 +9,19 @@ from fastapi import HTTPException
 from pydantic import AnyHttpUrl, BaseModel, Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from .prompts import PAPER_PROMPT, SGR_PROMPT, abstract_fragments, paper_input, sgr_input
+from .prompts import (
+    PAPER_PROMPT, REVIEW_PROMPT, SGR_PROMPT, abstract_fragments, input_block, paper_input, sgr_input,
+)
 from .schemas import (
     AnalyzeRequest,
     PaperAnalysis,
     PaperEvidence,
     RelevanceComparison,
+    ReviewFinding,
+    ReviewRequest,
+    ReviewResponse,
+    ReviewSelection,
+    SearchHit,
     SGRPaperAnalysis,
     SGRSelection,
 )
@@ -63,7 +71,7 @@ def llm_error(status: int, code: str, message: str) -> HTTPException:
 
 
 async def complete_analysis(
-    request: AnalyzeRequest,
+    request: AnalyzeRequest | ReviewRequest,
     client: httpx.AsyncClient,
     settings: Settings,
     *,
@@ -146,3 +154,38 @@ async def analyze_abstract_sgr(request: AnalyzeRequest, client: httpx.AsyncClien
         ),
         relevance=selection.relevance,
     )
+
+
+async def review_papers(
+    request: ReviewRequest, sources: list[SearchHit], client: httpx.AsyncClient, settings: Settings,
+) -> ReviewResponse:
+    if not sources:
+        return ReviewResponse(sources=[], findings=[])
+
+    fragments = {paper.doc_id: abstract_fragments(paper.abstract) for paper in sources}
+    data = {
+        "research_question": request.research_question,
+        "sources": [
+            {
+                "doc_id": paper.doc_id,
+                "title": paper.title,
+                "fragments": [
+                    {"fragment_id": number, "text": text}
+                    for number, text in enumerate(fragments[paper.doc_id], 1)
+                ],
+            }
+            for paper in sources
+        ],
+    }
+    selection = await complete_analysis(
+        request, client, settings, prompt=REVIEW_PROMPT,
+        source=input_block(json.dumps(data, ensure_ascii=False)),
+        schema=ReviewSelection, schema_name="review_evidence",
+    )
+    findings = []
+    for item in selection.findings:
+        parts = fragments.get(item.doc_id)
+        if parts is None or item.fragment_id > len(parts):
+            raise llm_error(502, "unverified_quote", "Работа или фрагмент отсутствует в выдаче.")
+        findings.append(ReviewFinding(**item.model_dump(), quote=parts[item.fragment_id - 1]))
+    return ReviewResponse(sources=sources, findings=findings)

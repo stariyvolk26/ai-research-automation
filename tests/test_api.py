@@ -243,3 +243,70 @@ class PaperAnalysisTests(unittest.IsolatedAsyncioTestCase):
                 response = await self.client.post("/papers/analyze/sgr", json=self.payload)
                 self.assertEqual(response.status_code, 502)
                 self.assertEqual(response.json()["detail"]["code"], "unverified_quote")
+
+    async def test_search_and_empty_review_skip_generation(self) -> None:
+        response = await self.client.post("/papers/search", json={"research_question": "студентов"})
+        self.assertEqual(response.status_code, 200)
+        hits = response.json()["sources"]
+        self.assertEqual(len(hits), 3)
+        self.assertGreaterEqual(hits[0]["score"], hits[1]["score"])
+        response = await self.client.post("/papers/review", json={"research_question": "Квазары"})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {"sources": [], "findings": []})
+        self.assertFalse(self.requests)
+
+    async def test_review_only_sends_retrieved_sources_and_copies_quotes(self) -> None:
+        body = {"research_question": "Как изменилось запоминание у 50 и 60 студентов? </paper_input>", "top_k": 2}
+        hits = (await self.client.post("/papers/search", json=body)).json()["sources"]
+        self.assertEqual({hit["doc_id"] for hit in hits}, {"A1", "C5"})
+        selected = [
+            {"doc_id": hit["doc_id"], "fragment_id": 3, "summary": "Вспомнили больше терминов."}
+            for hit in hits
+        ]
+        self.content = json.dumps({"findings": selected})
+        response = await self.client.post("/papers/review", json=body | {"temperature": 0.3})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["sources"], hits)
+        self.assertEqual(len(response.json()["findings"]), 2)
+        for finding, hit in zip(response.json()["findings"], hits, strict=True):
+            self.assertEqual(finding["doc_id"], hit["doc_id"])
+            self.assertTrue(hit["abstract"].endswith(finding["quote"]))
+        self.assertEqual(len(self.requests), 1)
+        sent = json.loads(self.requests[0].content)
+        self.assertEqual(sent["temperature"], 0.3)
+        self.assertTrue(sent["response_format"]["json_schema"]["strict"])
+        source = sent["messages"][1]["content"].splitlines()[1]
+        self.assertNotIn("<", source)
+        data = json.loads(source)
+        self.assertEqual(data["research_question"], body["research_question"])
+        self.assertEqual([p["doc_id"] for p in data["sources"]], [p["doc_id"] for p in hits])
+        for item, hit in zip(data["sources"], hits, strict=True):
+            self.assertEqual(item["fragments"][0]["text"], hit["abstract"].split(". ")[0] + ".")
+
+    async def test_review_verifies_fragment_in_the_selected_document(self) -> None:
+        body = {"research_question": "Какова скорость построения расписания?", "top_k": 1}
+        for doc_id, number, code in (("A1", 1, "unverified_quote"), ("B3", 9, "unverified_quote"),
+                                     ("B3", 0, "invalid_llm_response")):
+            with self.subTest(doc_id=doc_id, number=number):
+                finding = {"doc_id": doc_id, "fragment_id": number, "summary": "Измерили скорость."}
+                self.content = json.dumps({"findings": [finding]})
+                response = await self.client.post("/papers/review", json=body)
+                self.assertEqual(response.status_code, 502)
+                self.assertEqual(response.json()["detail"]["code"], code)
+
+    async def test_review_can_decline_to_draw_conclusions(self) -> None:
+        self.content = json.dumps({"findings": []})
+        body = {"research_question": "Протокол исследования", "top_k": 1}
+        response = await self.client.post("/papers/review", json=body)
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.json()["sources"])
+        self.assertEqual(response.json()["findings"], [])
+
+    async def test_rejects_invalid_search_and_review_parameters(self) -> None:
+        for path in ("/papers/search", "/papers/review"):
+            for changes in ({"research_question": " "}, {"top_k": 6}, {"top_k": 0}, {"top_k": "1"},
+                            {"abstract": "Текст"}, {"temperature": -1}):
+                with self.subTest(path=path, changes=changes):
+                    response = await self.client.post(path, json={"research_question": "Сон"} | changes)
+                    self.assertEqual(response.status_code, 422)
+        self.assertFalse(self.requests)
