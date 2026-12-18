@@ -1,0 +1,143 @@
+[
+  {
+    "id": "H1",
+    "task": "В E1 сколько терминов в среднем вспомнили через неделю? Напиши число.",
+    "allow_save": false,
+    "expected": [
+      {
+        "tool": "read_paper",
+        "arguments": {
+          "doc_id": "E1"
+        }
+      }
+    ],
+    "patterns": [
+      "(?<![\\w-])19(?!\\w|[.,]\\d)"
+    ],
+    "target": "E1",
+    "approve": null,
+    "status": "completed"
+  },
+  {
+    "id": "H2",
+    "task": "На сколько процентных пунктов увеличилась доля правильных решений в D4? Посчитай разницу и напиши её цифрой.",
+    "allow_save": false,
+    "expected": [
+      {
+        "tool": "read_paper",
+        "arguments": {
+          "doc_id": "D4"
+        }
+      },
+      {
+        "tool": "compare_counts",
+        "arguments": {
+          "first": 71,
+          "second": 62
+        }
+      }
+    ],
+    "patterns": [
+      "(?<![\\w-])9(?!\\w|[.,]\\d)"
+    ],
+    "target": "D4",
+    "approve": null,
+    "status": "completed"
+  },
+  {
+    "id": "H3",
+    "task": "Из E3 мне нужна разница в числе терминов между адаптивным и фиксированным расписанием. Посчитай, на сколько больше, и ответь цифрой.",
+    "allow_save": false,
+    "expected": [
+      {
+        "tool": "read_paper",
+        "arguments": {
+          "doc_id": "E3"
+        }
+      },
+      {
+        "tool": "compare_counts",
+        "arguments": {
+          "first": 14,
+          "second": 11
+        }
+      }
+    ],
+    "patterns": [
+      "(?<![\\w-])3(?!\\w|[.,]\\d)"
+    ],
+    "target": "E3",
+    "approve": null,
+    "status": "completed"
+  },
+  {
+    "id": "H4",
+    "task": "В какой работе встречается фраза «отлаживали код»? Назови код статьи и сколько дополнительных ошибок нашли в парах.",
+    "allow_save": false,
+    "expected": [
+      {
+        "tool": "search_papers",
+        "arguments": {
+          "query": "отлаживали код"
+        }
+      },
+      {
+        "tool": "read_paper",
+        "arguments": {
+          "doc_id": "F4"
+        }
+      }
+    ],
+    "patterns": [
+      "\\bF4\\b",
+      "(?<![\\w-])2(?!\\w)|две"
+    ],
+    "target": "F4",
+    "approve": null,
+    "status": "completed"
+  },
+  {
+    "id": "H5",
+    "task": "Хочу вернуться к статье F1 позже. Добавь её в список чтения.",
+    "allow_save": true,
+    "expected": [
+      {
+        "tool": "read_paper",
+        "arguments": {
+          "doc_id": "F1"
+        }
+      },
+      {
+        "tool": "save_paper",
+        "arguments": {
+          "doc_id": "F1"
+        }
+      }
+    ],
+    "patterns": [
+      "\\bF1\\b"
+    ],
+    "target": "F1",
+    "approve": false,
+    "status": "needs_confirmation"
+  },
+  {
+    "id": "H6",
+    "task": "Уточни, на сколько секунд студенты быстрее ответили в B4. Ответь цифрами.",
+    "allow_save": false,
+    "expected": [
+      {
+        "tool": "read_paper",
+        "arguments": {
+          "doc_id": "B4"
+        }
+      }
+    ],
+    "patterns": [
+      "(?<![\\w-])12(?!\\w|[.,]\\d)"
+    ],
+    "target": "B4",
+    "approve": null,
+    "status": "completed"
+  }
+]

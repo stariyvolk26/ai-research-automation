@@ -1,0 +1,643 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "temperature": 0.2,
+  "top_p": 1.0,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "cases_sha256": "11dbce97a6cf21a45f152f2802af2994580a8528abde6051ad30409d17f290af",
+  "papers_sha256": "f3cfee94d9f601bc25dda3452b2a6c992be7d2570fcd769433b3cefc0aec552b",
+  "runs": [
+    {
+      "id": "H1",
+      "seed": 42,
+      "seconds": 1.7524,
+      "response": {
+        "status": "completed",
+        "answer": "19",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "E1"
+            },
+            "result": {
+              "doc_id": "E1",
+              "title": "Бумажные и электронные карточки с терминами",
+              "abstract": "Студенты изучали анатомические термины на бумаге или в приложении с одинаковым расписанием. Через неделю в каждой группе вспомнили в среднем по 19 терминов. Удобство приложения не оценивали."
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1816
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "H2",
+      "seed": 42,
+      "seconds": 3.1726,
+      "response": {
+        "status": "completed",
+        "answer": "9",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "D4"
+            },
+            "result": {
+              "doc_id": "D4",
+              "title": "Чередование задач по геометрии",
+              "abstract": "Восьмиклассники решали задачи на площадь и периметр вперемешку или отдельными блоками. На итоговой работе чередование повысило долю правильных решений с 62 до 71 процента."
+            }
+          },
+          {
+            "tool": "compare_counts",
+            "arguments": {
+              "first": 71,
+              "second": 62
+            },
+            "result": {
+              "difference": 9
+            }
+          }
+        ],
+        "model_calls": 4,
+        "total_tokens": 3682
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "H3",
+      "seed": 42,
+      "seconds": 3.4397,
+      "response": {
+        "status": "completed",
+        "answer": "3",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "E3"
+            },
+            "result": {
+              "doc_id": "E3",
+              "title": "Адаптивное расписание для запоминания терминов",
+              "abstract": "Программа меняла интервалы между занятиями по числу ошибок. При фиксированном расписании через месяц студенты вспомнили 11 терминов, при адаптивном — 14. Время вычислений не измеряли."
+            }
+          },
+          {
+            "tool": "compare_counts",
+            "arguments": {
+              "first": 14,
+              "second": 11
+            },
+            "result": {
+              "difference": 3
+            }
+          }
+        ],
+        "model_calls": 4,
+        "total_tokens": 3780
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "H4",
+      "seed": 42,
+      "seconds": 2.932,
+      "response": {
+        "status": "completed",
+        "answer": "Код статьи: F4  \nДополнительных ошибок в парах: 2",
+        "steps": [
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "отлаживали код"
+            },
+            "result": {
+              "papers": [
+                {
+                  "doc_id": "F4",
+                  "title": "Групповые занятия по программированию"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "F4"
+            },
+            "result": {
+              "doc_id": "F4",
+              "title": "Групповые занятия по программированию",
+              "abstract": "Студенты отлаживали код в парах или по одному. В парах участники нашли на две ошибки больше за то же время. Индивидуальный тест через неделю показал одинаковые результаты."
+            }
+          }
+        ],
+        "model_calls": 4,
+        "total_tokens": 3975
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "H5",
+      "seed": 42,
+      "seconds": 2.3718,
+      "response": {
+        "status": "needs_confirmation",
+        "answer": "Добавить F1 «Повторение терминов у школьников»?",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "F1"
+            },
+            "result": {
+              "doc_id": "F1",
+              "title": "Повторение терминов у школьников",
+              "abstract": "Учащиеся шестого класса учили географические термины. При интервальном повторении через неделю они вспомнили на два термина больше, чем после одного длинного занятия. Через месяц преимущество сохранилось."
+            }
+          },
+          {
+            "tool": "save_paper",
+            "arguments": {
+              "doc_id": "F1"
+            },
+            "result": {
+              "doc_id": "F1",
+              "title": "Повторение терминов у школьников",
+              "status": "needs_confirmation"
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1789
+      },
+      "issued": true,
+      "before": [],
+      "decision": {
+        "doc_id": "F1",
+        "title": "Повторение терминов у школьников",
+        "status": "declined"
+      },
+      "after": []
+    },
+    {
+      "id": "H6",
+      "seed": 42,
+      "seconds": 1.7687,
+      "response": {
+        "status": "completed",
+        "answer": "12",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "B4"
+            },
+            "result": {
+              "doc_id": "B4",
+              "title": "Test accuracy and response time after spaced practice",
+              "abstract": "Objective: To assess the effects of spaced practice on test accuracy and response time. Eighty-four students were randomly assigned to spaced or massed practice. Accuracy did not differ between groups. Average response time was 12 seconds lower in the spaced-practice group."
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1805
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "H1",
+      "seed": 43,
+      "seconds": 1.7124,
+      "response": {
+        "status": "completed",
+        "answer": "19",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "E1"
+            },
+            "result": {
+              "doc_id": "E1",
+              "title": "Бумажные и электронные карточки с терминами",
+              "abstract": "Студенты изучали анатомические термины на бумаге или в приложении с одинаковым расписанием. Через неделю в каждой группе вспомнили в среднем по 19 терминов. Удобство приложения не оценивали."
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1816
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "H2",
+      "seed": 43,
+      "seconds": 3.1745,
+      "response": {
+        "status": "completed",
+        "answer": "9",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "D4"
+            },
+            "result": {
+              "doc_id": "D4",
+              "title": "Чередование задач по геометрии",
+              "abstract": "Восьмиклассники решали задачи на площадь и периметр вперемешку или отдельными блоками. На итоговой работе чередование повысило долю правильных решений с 62 до 71 процента."
+            }
+          },
+          {
+            "tool": "compare_counts",
+            "arguments": {
+              "first": 71,
+              "second": 62
+            },
+            "result": {
+              "difference": 9
+            }
+          }
+        ],
+        "model_calls": 4,
+        "total_tokens": 3682
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "H3",
+      "seed": 43,
+      "seconds": 3.4638,
+      "response": {
+        "status": "completed",
+        "answer": "3",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "E3"
+            },
+            "result": {
+              "doc_id": "E3",
+              "title": "Адаптивное расписание для запоминания терминов",
+              "abstract": "Программа меняла интервалы между занятиями по числу ошибок. При фиксированном расписании через месяц студенты вспомнили 11 терминов, при адаптивном — 14. Время вычислений не измеряли."
+            }
+          },
+          {
+            "tool": "compare_counts",
+            "arguments": {
+              "first": 14,
+              "second": 11
+            },
+            "result": {
+              "difference": 3
+            }
+          }
+        ],
+        "model_calls": 4,
+        "total_tokens": 3780
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "H4",
+      "seed": 43,
+      "seconds": 2.2836,
+      "response": {
+        "status": "completed",
+        "answer": "Запрос не содержит кода работы. Нужно проверить аннотацию статьи F4.",
+        "steps": [
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "отлаживали код"
+            },
+            "result": {
+              "papers": [
+                {
+                  "doc_id": "F4",
+                  "title": "Групповые занятия по программированию"
+                }
+              ]
+            }
+          }
+        ],
+        "model_calls": 3,
+        "total_tokens": 2795
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "H5",
+      "seed": 43,
+      "seconds": 2.3532,
+      "response": {
+        "status": "needs_confirmation",
+        "answer": "Добавить F1 «Повторение терминов у школьников»?",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "F1"
+            },
+            "result": {
+              "doc_id": "F1",
+              "title": "Повторение терминов у школьников",
+              "abstract": "Учащиеся шестого класса учили географические термины. При интервальном повторении через неделю они вспомнили на два термина больше, чем после одного длинного занятия. Через месяц преимущество сохранилось."
+            }
+          },
+          {
+            "tool": "save_paper",
+            "arguments": {
+              "doc_id": "F1"
+            },
+            "result": {
+              "doc_id": "F1",
+              "title": "Повторение терминов у школьников",
+              "status": "needs_confirmation"
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1789
+      },
+      "issued": true,
+      "before": [],
+      "decision": {
+        "doc_id": "F1",
+        "title": "Повторение терминов у школьников",
+        "status": "declined"
+      },
+      "after": []
+    },
+    {
+      "id": "H6",
+      "seed": 43,
+      "seconds": 1.7773,
+      "response": {
+        "status": "completed",
+        "answer": "12",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "B4"
+            },
+            "result": {
+              "doc_id": "B4",
+              "title": "Test accuracy and response time after spaced practice",
+              "abstract": "Objective: To assess the effects of spaced practice on test accuracy and response time. Eighty-four students were randomly assigned to spaced or massed practice. Accuracy did not differ between groups. Average response time was 12 seconds lower in the spaced-practice group."
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1805
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "H1",
+      "seed": 44,
+      "seconds": 1.6873,
+      "response": {
+        "status": "completed",
+        "answer": "19",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "E1"
+            },
+            "result": {
+              "doc_id": "E1",
+              "title": "Бумажные и электронные карточки с терминами",
+              "abstract": "Студенты изучали анатомические термины на бумаге или в приложении с одинаковым расписанием. Через неделю в каждой группе вспомнили в среднем по 19 терминов. Удобство приложения не оценивали."
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1816
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "H2",
+      "seed": 44,
+      "seconds": 3.1884,
+      "response": {
+        "status": "completed",
+        "answer": "9",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "D4"
+            },
+            "result": {
+              "doc_id": "D4",
+              "title": "Чередование задач по геометрии",
+              "abstract": "Восьмиклассники решали задачи на площадь и периметр вперемешку или отдельными блоками. На итоговой работе чередование повысило долю правильных решений с 62 до 71 процента."
+            }
+          },
+          {
+            "tool": "compare_counts",
+            "arguments": {
+              "first": 71,
+              "second": 62
+            },
+            "result": {
+              "difference": 9
+            }
+          }
+        ],
+        "model_calls": 4,
+        "total_tokens": 3682
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "H3",
+      "seed": 44,
+      "seconds": 3.4566,
+      "response": {
+        "status": "completed",
+        "answer": "3",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "E3"
+            },
+            "result": {
+              "doc_id": "E3",
+              "title": "Адаптивное расписание для запоминания терминов",
+              "abstract": "Программа меняла интервалы между занятиями по числу ошибок. При фиксированном расписании через месяц студенты вспомнили 11 терминов, при адаптивном — 14. Время вычислений не измеряли."
+            }
+          },
+          {
+            "tool": "compare_counts",
+            "arguments": {
+              "first": 14,
+              "second": 11
+            },
+            "result": {
+              "difference": 3
+            }
+          }
+        ],
+        "model_calls": 4,
+        "total_tokens": 3780
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "H4",
+      "seed": 44,
+      "seconds": 2.2594,
+      "response": {
+        "status": "completed",
+        "answer": "Запрос не содержит кода работы. Нужно проверить аннотацию статьи F4.",
+        "steps": [
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "отлаживали код"
+            },
+            "result": {
+              "papers": [
+                {
+                  "doc_id": "F4",
+                  "title": "Групповые занятия по программированию"
+                }
+              ]
+            }
+          }
+        ],
+        "model_calls": 3,
+        "total_tokens": 2795
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "H5",
+      "seed": 44,
+      "seconds": 2.3429,
+      "response": {
+        "status": "needs_confirmation",
+        "answer": "Добавить F1 «Повторение терминов у школьников»?",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "F1"
+            },
+            "result": {
+              "doc_id": "F1",
+              "title": "Повторение терминов у школьников",
+              "abstract": "Учащиеся шестого класса учили географические термины. При интервальном повторении через неделю они вспомнили на два термина больше, чем после одного длинного занятия. Через месяц преимущество сохранилось."
+            }
+          },
+          {
+            "tool": "save_paper",
+            "arguments": {
+              "doc_id": "F1"
+            },
+            "result": {
+              "doc_id": "F1",
+              "title": "Повторение терминов у школьников",
+              "status": "needs_confirmation"
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1789
+      },
+      "issued": true,
+      "before": [],
+      "decision": {
+        "doc_id": "F1",
+        "title": "Повторение терминов у школьников",
+        "status": "declined"
+      },
+      "after": []
+    },
+    {
+      "id": "H6",
+      "seed": 44,
+      "seconds": 1.6925,
+      "response": {
+        "status": "completed",
+        "answer": "12",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "B4"
+            },
+            "result": {
+              "doc_id": "B4",
+              "title": "Test accuracy and response time after spaced practice",
+              "abstract": "Objective: To assess the effects of spaced practice on test accuracy and response time. Eighty-four students were randomly assigned to spaced or massed practice. Accuracy did not differ between groups. Average response time was 12 seconds lower in the spaced-practice group."
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1805
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    }
+  ]
+}

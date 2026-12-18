@@ -219,3 +219,40 @@ HTTP 200 означает, что приложение обработало за
 [Инструменты и политики](AGENT_TOOLS.md) · [Реализация функций](app/agent_tools.py) · [Цикл агента](app/agent.py) · [Шесть проверок с Ollama](examples/agent-checks.json)
 
 В контрольном прогоне агент нашёл D2, извлёк результат A5 через четыре недели, посчитал разность через неделю и сообщил о пустой выдаче. Для двух заявок тестовый клиент имитировал решения человека. После отказа для C4 список остался пустым, после подтверждения A5 появилась в списке. Одноразовые ключи в журнал не записаны.
+
+## Оценка качества агента
+
+### Проверка сохранённых ответов
+
+Из корня репозитория запустите в PowerShell следующие команды. Сервер и модель для пересчёта не требуются.
+
+```powershell
+$python = ".\.venv\Scripts\python.exe"
+& $python -m scripts.evaluate_agent --output results/agent-scores.json
+Get-FileHash results/agent-scores.json, examples/agent/scores.json
+& $python -m scripts.evaluate_agent --cases examples/agent/holdout-cases.json --runs examples/agent/holdout-runs.json --output results/extra-scores.json
+Get-FileHash results/extra-scores.json, examples/agent/holdout-scores.json
+& $python -m unittest discover -s tests -v
+```
+
+Для каждой пары файлов ожидаются одинаковые суммы. Скрипт проверяет контрольные суммы входов, наличие всех повторов и рассчитывает метрики по журналу. Проверка не запрашивает ответы у модели повторно.
+
+### Новый прогон с Ollama
+
+Запустите локальную Ollama с моделью из инструкции в начале файла. Скрипт использует тот же `run_agent`, что и API. Для каждого запуска создаётся новый список чтения. Тестовый клиент имитирует согласие или отказ согласно сценарию. Пользовательский список остаётся без изменений.
+
+```powershell
+$python = ".\.venv\Scripts\python.exe"
+& $python -m scripts.run_agent --output results/new-runs.json
+& $python -m scripts.evaluate_agent --runs results/new-runs.json --output results/new-scores.json
+& $python -m scripts.run_agent --cases examples/agent/holdout-cases.json --output results/new-extra-runs.json
+& $python -m scripts.evaluate_agent --cases examples/agent/holdout-cases.json --runs results/new-extra-runs.json --output results/new-extra-scores.json
+```
+
+В журнале `id` связывает вопрос и ответ, `seed` обозначает повтор. Сравнивайте `summary` и причины ошибок в `scores`. При новой генерации могут измениться действия, формулировки и задержка. Неполный журнал не принимается.
+
+[Методика и результаты](AGENT_EVALUATION.md) · [Основной набор](examples/agent/cases.json) · [Дополнительные вопросы](examples/agent/holdout-cases.json) · [Журнал](examples/agent/runs.json) · [Метрики](examples/agent/scores.json)
+
+Для сравнения версий в `examples/agent/` сохранены пары файлов с окончаниями `runs.json` и `scores.json`. У основного набора префикс `initial-` относится к первой версии, `readonly-` — к уточнению режима записи, `reading-` — к проверке чтения и источника чисел. У итоговой версии основного набора префикса нет. Для дополнительных задач используются `holdout-initial-`, `holdout-reading-` и `holdout-` соответственно для первого прогона, проверки чтения и итоговой версии. Автотесты пересчитывают показатели по всем семи журналам.
+
+Чтобы повторить расчёт для промежуточного прогона, передайте нужный журнал через `--runs`. Для дополнительного набора задайте также `--cases examples/agent/holdout-cases.json`. Для новой генерации используется текущий код агента.
