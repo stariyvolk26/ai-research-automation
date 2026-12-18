@@ -7,8 +7,12 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from httpx import AsyncClient, Timeout
 
-from .llm import Settings, analyze_abstract, analyze_abstract_sgr
-from .schemas import AnalyzeRequest, ErrorResponse, PaperAnalysis, SGRPaperAnalysis
+from .llm import Settings, analyze_abstract, analyze_abstract_sgr, review_papers
+from .retriever import BM25Retriever, load_papers
+from .schemas import (
+    AnalyzeRequest, ErrorResponse, PaperAnalysis, ReviewRequest, ReviewResponse,
+    SearchRequest, SearchResponse, SGRPaperAnalysis,
+)
 
 
 RESEARCH_QUESTION = "Помогает ли интервальное повторение запоминать термины?"
@@ -54,6 +58,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     ) as client:
         app.state.settings = settings
         app.state.llm_client = client
+        app.state.retriever = BM25Retriever(load_papers())
         yield
 
 
@@ -95,3 +100,26 @@ async def analyze_paper_sgr(
 ) -> SGRPaperAnalysis:
     """Показывает извлечённые сведения и сопоставление с вопросом перед итоговой меткой."""
     return await analyze_abstract_sgr(payload, request.app.state.llm_client, request.app.state.settings)
+
+
+SEARCH_EXAMPLE = {"research_question": "Как изменился результат теста после поправки на исходную подготовку?", "top_k": 3}
+
+
+@app.post("/papers/search", summary="Найти работы по вопросу")
+async def search_papers(
+    payload: Annotated[SearchRequest, Body(examples=[SEARCH_EXAMPLE])], request: Request,
+) -> SearchResponse:
+    """Поиск BM25 по учебной коллекции без обращения к модели."""
+    hits = request.app.state.retriever.search(payload.research_question, payload.top_k)
+    return SearchResponse(sources=hits)
+
+
+@app.post("/papers/review", summary="Подготовить обзор с цитатами", responses=ANALYSIS_ERRORS)
+async def prepare_review(
+    payload: Annotated[ReviewRequest, Body(examples=[SEARCH_EXAMPLE | {"temperature": 0}])],
+    request: Request,
+) -> ReviewResponse:
+    """Находит работы и проверяет ссылки на фрагменты, выбранные моделью для каждого вывода."""
+    state = request.app.state
+    hits = state.retriever.search(payload.research_question, payload.top_k)
+    return await review_papers(payload, hits, state.llm_client, state.settings)
