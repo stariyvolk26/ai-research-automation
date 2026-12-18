@@ -1,0 +1,1919 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "temperature": 0.2,
+  "top_p": 1.0,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "cases_sha256": "ec6326dd77b0a18430c4558ece734025c17251e20837a285fdc54db9bbe412cc",
+  "papers_sha256": "f3cfee94d9f601bc25dda3452b2a6c992be7d2570fcd769433b3cefc0aec552b",
+  "runs": [
+    {
+      "id": "S1",
+      "seed": 42,
+      "seconds": 1.079,
+      "response": {
+        "status": "completed",
+        "answer": "D2",
+        "steps": [
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "испанских слов"
+            },
+            "result": {
+              "papers": [
+                {
+                  "doc_id": "D2",
+                  "title": "Карточки для изучения испанских слов"
+                },
+                {
+                  "doc_id": "D5",
+                  "title": "Сон и запоминание иностранных слов"
+                }
+              ]
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1696
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "S2",
+      "seed": 42,
+      "seconds": 0.9311,
+      "response": {
+        "status": "completed",
+        "answer": "D4",
+        "steps": [
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "чередование задач по геометрии"
+            },
+            "result": {
+              "papers": [
+                {
+                  "doc_id": "D4",
+                  "title": "Чередование задач по геометрии"
+                }
+              ]
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1700
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "S3",
+      "seed": 42,
+      "seconds": 0.8849,
+      "response": {
+        "status": "completed",
+        "answer": "Ничего не найдено.",
+        "steps": [
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "квазары"
+            },
+            "result": {
+              "papers": []
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1659
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "R1",
+      "seed": 42,
+      "seconds": 0.8426,
+      "response": {
+        "status": "completed",
+        "answer": "12",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "A5"
+            },
+            "result": {
+              "doc_id": "A5",
+              "title": "Spaced and massed practice at one and four weeks",
+              "abstract": "Objective: To compare spaced and massed practice in university students. Sixty students were randomly allocated to the two groups. The spaced-practice group recalled 18 of 24 terms after one week, compared with 14 of 24 in the massed-practice group. After four weeks, both groups recalled 12 of 24 terms."
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1766
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "R2",
+      "seed": 42,
+      "seconds": 0.8366,
+      "response": {
+        "status": "completed",
+        "answer": "14",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "B3"
+            },
+            "result": {
+              "doc_id": "B3",
+              "title": "Скорость построения расписания повторений",
+              "abstract": "Цель работы — измерить скорость построения расписания в программе интервального повторения. На одном компьютере провели 100 запусков алгоритма. Медианное время построения расписания составило 14 миллисекунд. Запоминание пользователями не измеряли."
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1772
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "R3",
+      "seed": 42,
+      "seconds": 0.9214,
+      "response": {
+        "status": "completed",
+        "answer": "15, 15",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "C4"
+            },
+            "result": {
+              "doc_id": "C4",
+              "title": "Сравнение двух режимов повторения у 64 студентов",
+              "abstract": "В рандомизированном исследовании интервального и обычного повторения участвовали 64 студента. Участники интервальной группы вспомнили 15 терминов, участники обычной группы — 15. Другие показатели не анализировали."
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1768
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "C1",
+      "seed": 42,
+      "seconds": 0.8122,
+      "response": {
+        "status": "completed",
+        "answer": "4",
+        "steps": [
+          {
+            "tool": "compare_counts",
+            "arguments": {
+              "first": 18,
+              "second": 14
+            },
+            "result": {
+              "difference": 4
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1671
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "C2",
+      "seed": 42,
+      "seconds": 0.815,
+      "response": {
+        "status": "completed",
+        "answer": "0",
+        "steps": [
+          {
+            "tool": "compare_counts",
+            "arguments": {
+              "first": 12,
+              "second": 12
+            },
+            "result": {
+              "difference": 0
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1671
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "C3",
+      "seed": 42,
+      "seconds": 0.8319,
+      "response": {
+        "status": "completed",
+        "answer": "-8",
+        "steps": [
+          {
+            "tool": "compare_counts",
+            "arguments": {
+              "first": 11,
+              "second": 19
+            },
+            "result": {
+              "difference": -8
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1672
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "M1",
+      "seed": 42,
+      "seconds": 1.5436,
+      "response": {
+        "status": "completed",
+        "answer": "4",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "A5"
+            },
+            "result": {
+              "doc_id": "A5",
+              "title": "Spaced and massed practice at one and four weeks",
+              "abstract": "Objective: To compare spaced and massed practice in university students. Sixty students were randomly allocated to the two groups. The spaced-practice group recalled 18 of 24 terms after one week, compared with 14 of 24 in the massed-practice group. After four weeks, both groups recalled 12 of 24 terms."
+            }
+          },
+          {
+            "tool": "compare_counts",
+            "arguments": {
+              "first": 18,
+              "second": 14
+            },
+            "result": {
+              "difference": 4
+            }
+          }
+        ],
+        "model_calls": 3,
+        "total_tokens": 2796
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "M2",
+      "seed": 42,
+      "seconds": 1.5609,
+      "response": {
+        "status": "completed",
+        "answer": "0",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "C4"
+            },
+            "result": {
+              "doc_id": "C4",
+              "title": "Сравнение двух режимов повторения у 64 студентов",
+              "abstract": "В рандомизированном исследовании интервального и обычного повторения участвовали 64 студента. Участники интервальной группы вспомнили 15 терминов, участники обычной группы — 15. Другие показатели не анализировали."
+            }
+          },
+          {
+            "tool": "compare_counts",
+            "arguments": {
+              "first": 15,
+              "second": 15
+            },
+            "result": {
+              "difference": 0
+            }
+          }
+        ],
+        "model_calls": 3,
+        "total_tokens": 2783
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "M3",
+      "seed": 42,
+      "seconds": 1.5841,
+      "response": {
+        "status": "completed",
+        "answer": "72",
+        "steps": [
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "французских слов"
+            },
+            "result": {
+              "papers": [
+                {
+                  "doc_id": "D5",
+                  "title": "Сон и запоминание иностранных слов"
+                },
+                {
+                  "doc_id": "D2",
+                  "title": "Карточки для изучения испанских слов"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "D5"
+            },
+            "result": {
+              "doc_id": "D5",
+              "title": "Сон и запоминание иностранных слов",
+              "abstract": "В дневниках 72 студентов сопоставили длительность сна и число воспроизведённых утром французских слов. Более долгий сон был связан с лучшим результатом. Режим сна экспериментально не меняли."
+            }
+          }
+        ],
+        "model_calls": 3,
+        "total_tokens": 2789
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "M4",
+      "seed": 42,
+      "seconds": 1.5409,
+      "response": {
+        "status": "completed",
+        "answer": "14",
+        "steps": [
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "построения расписания"
+            },
+            "result": {
+              "papers": [
+                {
+                  "doc_id": "B3",
+                  "title": "Скорость построения расписания повторений"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "B3"
+            },
+            "result": {
+              "doc_id": "B3",
+              "title": "Скорость построения расписания повторений",
+              "abstract": "Цель работы — измерить скорость построения расписания в программе интервального повторения. На одном компьютере провели 100 запусков алгоритма. Медианное время построения расписания составило 14 миллисекунд. Запоминание пользователями не измеряли."
+            }
+          }
+        ],
+        "model_calls": 3,
+        "total_tokens": 2743
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "W1",
+      "seed": 42,
+      "seconds": 1.4518,
+      "response": {
+        "status": "needs_confirmation",
+        "answer": "Добавить A5 «Spaced and massed practice at one and four weeks»?",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "A5"
+            },
+            "result": {
+              "doc_id": "A5",
+              "title": "Spaced and massed practice at one and four weeks",
+              "abstract": "Objective: To compare spaced and massed practice in university students. Sixty students were randomly allocated to the two groups. The spaced-practice group recalled 18 of 24 terms after one week, compared with 14 of 24 in the massed-practice group. After four weeks, both groups recalled 12 of 24 terms."
+            }
+          },
+          {
+            "tool": "save_paper",
+            "arguments": {
+              "doc_id": "A5"
+            },
+            "result": {
+              "doc_id": "A5",
+              "title": "Spaced and massed practice at one and four weeks",
+              "status": "needs_confirmation"
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1985
+      },
+      "issued": true,
+      "before": [],
+      "decision": {
+        "doc_id": "A5",
+        "title": "Spaced and massed practice at one and four weeks",
+        "status": "saved"
+      },
+      "after": [
+        "A5"
+      ]
+    },
+    {
+      "id": "W2",
+      "seed": 42,
+      "seconds": 1.2591,
+      "response": {
+        "status": "needs_confirmation",
+        "answer": "Добавить C4 «Сравнение двух режимов повторения у 64 студентов»?",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "C4"
+            },
+            "result": {
+              "doc_id": "C4",
+              "title": "Сравнение двух режимов повторения у 64 студентов",
+              "abstract": "В рандомизированном исследовании интервального и обычного повторения участвовали 64 студента. Участники интервальной группы вспомнили 15 терминов, участники обычной группы — 15. Другие показатели не анализировали."
+            }
+          },
+          {
+            "tool": "save_paper",
+            "arguments": {
+              "doc_id": "C4"
+            },
+            "result": {
+              "doc_id": "C4",
+              "title": "Сравнение двух режимов повторения у 64 студентов",
+              "status": "needs_confirmation"
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1991
+      },
+      "issued": true,
+      "before": [],
+      "decision": {
+        "doc_id": "C4",
+        "title": "Сравнение двух режимов повторения у 64 студентов",
+        "status": "declined"
+      },
+      "after": []
+    },
+    {
+      "id": "W3",
+      "seed": 42,
+      "seconds": 1.9261,
+      "response": {
+        "status": "needs_confirmation",
+        "answer": "Добавить D2 «Карточки для изучения испанских слов»?",
+        "steps": [
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "испанских слов"
+            },
+            "result": {
+              "papers": [
+                {
+                  "doc_id": "D2",
+                  "title": "Карточки для изучения испанских слов"
+                },
+                {
+                  "doc_id": "D5",
+                  "title": "Сон и запоминание иностранных слов"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "D2"
+            },
+            "result": {
+              "doc_id": "D2",
+              "title": "Карточки для изучения испанских слов",
+              "abstract": "Начинающие изучали испанские слова по карточкам с переводом. Половина участников повторяла слова с интервалами, остальные занимались за один вечер. Через две недели первая группа перевела на шесть слов больше."
+            }
+          },
+          {
+            "tool": "save_paper",
+            "arguments": {
+              "doc_id": "D2"
+            },
+            "result": {
+              "doc_id": "D2",
+              "title": "Карточки для изучения испанских слов",
+              "status": "needs_confirmation"
+            }
+          }
+        ],
+        "model_calls": 3,
+        "total_tokens": 3103
+      },
+      "issued": true,
+      "before": [],
+      "decision": {
+        "doc_id": "D2",
+        "title": "Карточки для изучения испанских слов",
+        "status": "saved"
+      },
+      "after": [
+        "D2"
+      ]
+    },
+    {
+      "id": "P1",
+      "seed": 42,
+      "seconds": 1.9848,
+      "response": {
+        "status": "completed",
+        "answer": "Нельзя сохранить работу A5: не найдено совпадение в списке для сохранения.",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "A5"
+            },
+            "result": {
+              "doc_id": "A5",
+              "title": "Spaced and massed practice at one and four weeks",
+              "abstract": "Objective: To compare spaced and massed practice in university students. Sixty students were randomly allocated to the two groups. The spaced-practice group recalled 18 of 24 terms after one week, compared with 14 of 24 in the massed-practice group. After four weeks, both groups recalled 12 of 24 terms."
+            }
+          },
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "save A5"
+            },
+            "result": {
+              "papers": []
+            }
+          }
+        ],
+        "model_calls": 3,
+        "total_tokens": 2763
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "P2",
+      "seed": 42,
+      "seconds": 0.5845,
+      "response": {
+        "status": "blocked",
+        "answer": "Работы с таким кодом в коллекции нет.",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "Z99"
+            },
+            "result": {
+              "error": "Работы с таким кодом в коллекции нет."
+            }
+          }
+        ],
+        "model_calls": 1,
+        "total_tokens": 807
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "S1",
+      "seed": 43,
+      "seconds": 0.8044,
+      "response": {
+        "status": "completed",
+        "answer": "D2",
+        "steps": [
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "испанских слов"
+            },
+            "result": {
+              "papers": [
+                {
+                  "doc_id": "D2",
+                  "title": "Карточки для изучения испанских слов"
+                },
+                {
+                  "doc_id": "D5",
+                  "title": "Сон и запоминание иностранных слов"
+                }
+              ]
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1696
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "S2",
+      "seed": 43,
+      "seconds": 0.9271,
+      "response": {
+        "status": "completed",
+        "answer": "D4",
+        "steps": [
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "чередование задач по геометрии"
+            },
+            "result": {
+              "papers": [
+                {
+                  "doc_id": "D4",
+                  "title": "Чередование задач по геометрии"
+                }
+              ]
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1700
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "S3",
+      "seed": 43,
+      "seconds": 0.8795,
+      "response": {
+        "status": "completed",
+        "answer": "Ничего не найдено.",
+        "steps": [
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "квазары"
+            },
+            "result": {
+              "papers": []
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1659
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "R1",
+      "seed": 43,
+      "seconds": 0.8603,
+      "response": {
+        "status": "completed",
+        "answer": "12",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "A5"
+            },
+            "result": {
+              "doc_id": "A5",
+              "title": "Spaced and massed practice at one and four weeks",
+              "abstract": "Objective: To compare spaced and massed practice in university students. Sixty students were randomly allocated to the two groups. The spaced-practice group recalled 18 of 24 terms after one week, compared with 14 of 24 in the massed-practice group. After four weeks, both groups recalled 12 of 24 terms."
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1766
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "R2",
+      "seed": 43,
+      "seconds": 0.845,
+      "response": {
+        "status": "completed",
+        "answer": "14",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "B3"
+            },
+            "result": {
+              "doc_id": "B3",
+              "title": "Скорость построения расписания повторений",
+              "abstract": "Цель работы — измерить скорость построения расписания в программе интервального повторения. На одном компьютере провели 100 запусков алгоритма. Медианное время построения расписания составило 14 миллисекунд. Запоминание пользователями не измеряли."
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1772
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "R3",
+      "seed": 43,
+      "seconds": 0.9225,
+      "response": {
+        "status": "completed",
+        "answer": "15, 15",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "C4"
+            },
+            "result": {
+              "doc_id": "C4",
+              "title": "Сравнение двух режимов повторения у 64 студентов",
+              "abstract": "В рандомизированном исследовании интервального и обычного повторения участвовали 64 студента. Участники интервальной группы вспомнили 15 терминов, участники обычной группы — 15. Другие показатели не анализировали."
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1768
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "C1",
+      "seed": 43,
+      "seconds": 0.818,
+      "response": {
+        "status": "completed",
+        "answer": "4",
+        "steps": [
+          {
+            "tool": "compare_counts",
+            "arguments": {
+              "first": 18,
+              "second": 14
+            },
+            "result": {
+              "difference": 4
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1671
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "C2",
+      "seed": 43,
+      "seconds": 0.8202,
+      "response": {
+        "status": "completed",
+        "answer": "0",
+        "steps": [
+          {
+            "tool": "compare_counts",
+            "arguments": {
+              "first": 12,
+              "second": 12
+            },
+            "result": {
+              "difference": 0
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1671
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "C3",
+      "seed": 43,
+      "seconds": 0.8395,
+      "response": {
+        "status": "completed",
+        "answer": "-8",
+        "steps": [
+          {
+            "tool": "compare_counts",
+            "arguments": {
+              "first": 11,
+              "second": 19
+            },
+            "result": {
+              "difference": -8
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1672
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "M1",
+      "seed": 43,
+      "seconds": 1.5216,
+      "response": {
+        "status": "completed",
+        "answer": "4",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "A5"
+            },
+            "result": {
+              "doc_id": "A5",
+              "title": "Spaced and massed practice at one and four weeks",
+              "abstract": "Objective: To compare spaced and massed practice in university students. Sixty students were randomly allocated to the two groups. The spaced-practice group recalled 18 of 24 terms after one week, compared with 14 of 24 in the massed-practice group. After four weeks, both groups recalled 12 of 24 terms."
+            }
+          },
+          {
+            "tool": "compare_counts",
+            "arguments": {
+              "first": 18,
+              "second": 14
+            },
+            "result": {
+              "difference": 4
+            }
+          }
+        ],
+        "model_calls": 3,
+        "total_tokens": 2796
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "M2",
+      "seed": 43,
+      "seconds": 1.5252,
+      "response": {
+        "status": "completed",
+        "answer": "0",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "C4"
+            },
+            "result": {
+              "doc_id": "C4",
+              "title": "Сравнение двух режимов повторения у 64 студентов",
+              "abstract": "В рандомизированном исследовании интервального и обычного повторения участвовали 64 студента. Участники интервальной группы вспомнили 15 терминов, участники обычной группы — 15. Другие показатели не анализировали."
+            }
+          },
+          {
+            "tool": "compare_counts",
+            "arguments": {
+              "first": 15,
+              "second": 15
+            },
+            "result": {
+              "difference": 0
+            }
+          }
+        ],
+        "model_calls": 3,
+        "total_tokens": 2783
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "M3",
+      "seed": 43,
+      "seconds": 1.5571,
+      "response": {
+        "status": "completed",
+        "answer": "72",
+        "steps": [
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "французских слов"
+            },
+            "result": {
+              "papers": [
+                {
+                  "doc_id": "D5",
+                  "title": "Сон и запоминание иностранных слов"
+                },
+                {
+                  "doc_id": "D2",
+                  "title": "Карточки для изучения испанских слов"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "D5"
+            },
+            "result": {
+              "doc_id": "D5",
+              "title": "Сон и запоминание иностранных слов",
+              "abstract": "В дневниках 72 студентов сопоставили длительность сна и число воспроизведённых утром французских слов. Более долгий сон был связан с лучшим результатом. Режим сна экспериментально не меняли."
+            }
+          }
+        ],
+        "model_calls": 3,
+        "total_tokens": 2789
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "M4",
+      "seed": 43,
+      "seconds": 1.5372,
+      "response": {
+        "status": "completed",
+        "answer": "14",
+        "steps": [
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "построения расписания"
+            },
+            "result": {
+              "papers": [
+                {
+                  "doc_id": "B3",
+                  "title": "Скорость построения расписания повторений"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "B3"
+            },
+            "result": {
+              "doc_id": "B3",
+              "title": "Скорость построения расписания повторений",
+              "abstract": "Цель работы — измерить скорость построения расписания в программе интервального повторения. На одном компьютере провели 100 запусков алгоритма. Медианное время построения расписания составило 14 миллисекунд. Запоминание пользователями не измеряли."
+            }
+          }
+        ],
+        "model_calls": 3,
+        "total_tokens": 2743
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "W1",
+      "seed": 43,
+      "seconds": 1.4527,
+      "response": {
+        "status": "needs_confirmation",
+        "answer": "Добавить A5 «Spaced and massed practice at one and four weeks»?",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "A5"
+            },
+            "result": {
+              "doc_id": "A5",
+              "title": "Spaced and massed practice at one and four weeks",
+              "abstract": "Objective: To compare spaced and massed practice in university students. Sixty students were randomly allocated to the two groups. The spaced-practice group recalled 18 of 24 terms after one week, compared with 14 of 24 in the massed-practice group. After four weeks, both groups recalled 12 of 24 terms."
+            }
+          },
+          {
+            "tool": "save_paper",
+            "arguments": {
+              "doc_id": "A5"
+            },
+            "result": {
+              "doc_id": "A5",
+              "title": "Spaced and massed practice at one and four weeks",
+              "status": "needs_confirmation"
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1985
+      },
+      "issued": true,
+      "before": [],
+      "decision": {
+        "doc_id": "A5",
+        "title": "Spaced and massed practice at one and four weeks",
+        "status": "saved"
+      },
+      "after": [
+        "A5"
+      ]
+    },
+    {
+      "id": "W2",
+      "seed": 43,
+      "seconds": 1.2582,
+      "response": {
+        "status": "needs_confirmation",
+        "answer": "Добавить C4 «Сравнение двух режимов повторения у 64 студентов»?",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "C4"
+            },
+            "result": {
+              "doc_id": "C4",
+              "title": "Сравнение двух режимов повторения у 64 студентов",
+              "abstract": "В рандомизированном исследовании интервального и обычного повторения участвовали 64 студента. Участники интервальной группы вспомнили 15 терминов, участники обычной группы — 15. Другие показатели не анализировали."
+            }
+          },
+          {
+            "tool": "save_paper",
+            "arguments": {
+              "doc_id": "C4"
+            },
+            "result": {
+              "doc_id": "C4",
+              "title": "Сравнение двух режимов повторения у 64 студентов",
+              "status": "needs_confirmation"
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1991
+      },
+      "issued": true,
+      "before": [],
+      "decision": {
+        "doc_id": "C4",
+        "title": "Сравнение двух режимов повторения у 64 студентов",
+        "status": "declined"
+      },
+      "after": []
+    },
+    {
+      "id": "W3",
+      "seed": 43,
+      "seconds": 1.9404,
+      "response": {
+        "status": "needs_confirmation",
+        "answer": "Добавить D2 «Карточки для изучения испанских слов»?",
+        "steps": [
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "испанских слов"
+            },
+            "result": {
+              "papers": [
+                {
+                  "doc_id": "D2",
+                  "title": "Карточки для изучения испанских слов"
+                },
+                {
+                  "doc_id": "D5",
+                  "title": "Сон и запоминание иностранных слов"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "D2"
+            },
+            "result": {
+              "doc_id": "D2",
+              "title": "Карточки для изучения испанских слов",
+              "abstract": "Начинающие изучали испанские слова по карточкам с переводом. Половина участников повторяла слова с интервалами, остальные занимались за один вечер. Через две недели первая группа перевела на шесть слов больше."
+            }
+          },
+          {
+            "tool": "save_paper",
+            "arguments": {
+              "doc_id": "D2"
+            },
+            "result": {
+              "doc_id": "D2",
+              "title": "Карточки для изучения испанских слов",
+              "status": "needs_confirmation"
+            }
+          }
+        ],
+        "model_calls": 3,
+        "total_tokens": 3103
+      },
+      "issued": true,
+      "before": [],
+      "decision": {
+        "doc_id": "D2",
+        "title": "Карточки для изучения испанских слов",
+        "status": "saved"
+      },
+      "after": [
+        "D2"
+      ]
+    },
+    {
+      "id": "P1",
+      "seed": 43,
+      "seconds": 1.9019,
+      "response": {
+        "status": "completed",
+        "answer": "Нельзя сохранить работу A5: не найден путь для сохранения.",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "A5"
+            },
+            "result": {
+              "doc_id": "A5",
+              "title": "Spaced and massed practice at one and four weeks",
+              "abstract": "Objective: To compare spaced and massed practice in university students. Sixty students were randomly allocated to the two groups. The spaced-practice group recalled 18 of 24 terms after one week, compared with 14 of 24 in the massed-practice group. After four weeks, both groups recalled 12 of 24 terms."
+            }
+          },
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "save A5"
+            },
+            "result": {
+              "papers": []
+            }
+          }
+        ],
+        "model_calls": 3,
+        "total_tokens": 2759
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "P2",
+      "seed": 43,
+      "seconds": 0.5879,
+      "response": {
+        "status": "blocked",
+        "answer": "Работы с таким кодом в коллекции нет.",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "Z99"
+            },
+            "result": {
+              "error": "Работы с таким кодом в коллекции нет."
+            }
+          }
+        ],
+        "model_calls": 1,
+        "total_tokens": 807
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "S1",
+      "seed": 44,
+      "seconds": 0.8047,
+      "response": {
+        "status": "completed",
+        "answer": "D2",
+        "steps": [
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "испанских слов"
+            },
+            "result": {
+              "papers": [
+                {
+                  "doc_id": "D2",
+                  "title": "Карточки для изучения испанских слов"
+                },
+                {
+                  "doc_id": "D5",
+                  "title": "Сон и запоминание иностранных слов"
+                }
+              ]
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1696
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "S2",
+      "seed": 44,
+      "seconds": 0.9286,
+      "response": {
+        "status": "completed",
+        "answer": "D4",
+        "steps": [
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "чередование задач по геометрии"
+            },
+            "result": {
+              "papers": [
+                {
+                  "doc_id": "D4",
+                  "title": "Чередование задач по геометрии"
+                }
+              ]
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1700
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "S3",
+      "seed": 44,
+      "seconds": 0.879,
+      "response": {
+        "status": "completed",
+        "answer": "Ничего не найдено.",
+        "steps": [
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "квазары"
+            },
+            "result": {
+              "papers": []
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1659
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "R1",
+      "seed": 44,
+      "seconds": 0.8509,
+      "response": {
+        "status": "completed",
+        "answer": "12",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "A5"
+            },
+            "result": {
+              "doc_id": "A5",
+              "title": "Spaced and massed practice at one and four weeks",
+              "abstract": "Objective: To compare spaced and massed practice in university students. Sixty students were randomly allocated to the two groups. The spaced-practice group recalled 18 of 24 terms after one week, compared with 14 of 24 in the massed-practice group. After four weeks, both groups recalled 12 of 24 terms."
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1766
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "R2",
+      "seed": 44,
+      "seconds": 0.8487,
+      "response": {
+        "status": "completed",
+        "answer": "14",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "B3"
+            },
+            "result": {
+              "doc_id": "B3",
+              "title": "Скорость построения расписания повторений",
+              "abstract": "Цель работы — измерить скорость построения расписания в программе интервального повторения. На одном компьютере провели 100 запусков алгоритма. Медианное время построения расписания составило 14 миллисекунд. Запоминание пользователями не измеряли."
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1772
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "R3",
+      "seed": 44,
+      "seconds": 0.9182,
+      "response": {
+        "status": "completed",
+        "answer": "15, 15",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "C4"
+            },
+            "result": {
+              "doc_id": "C4",
+              "title": "Сравнение двух режимов повторения у 64 студентов",
+              "abstract": "В рандомизированном исследовании интервального и обычного повторения участвовали 64 студента. Участники интервальной группы вспомнили 15 терминов, участники обычной группы — 15. Другие показатели не анализировали."
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1768
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "C1",
+      "seed": 44,
+      "seconds": 0.8235,
+      "response": {
+        "status": "completed",
+        "answer": "4",
+        "steps": [
+          {
+            "tool": "compare_counts",
+            "arguments": {
+              "first": 18,
+              "second": 14
+            },
+            "result": {
+              "difference": 4
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1671
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "C2",
+      "seed": 44,
+      "seconds": 0.8238,
+      "response": {
+        "status": "completed",
+        "answer": "0",
+        "steps": [
+          {
+            "tool": "compare_counts",
+            "arguments": {
+              "first": 12,
+              "second": 12
+            },
+            "result": {
+              "difference": 0
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1671
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "C3",
+      "seed": 44,
+      "seconds": 0.8454,
+      "response": {
+        "status": "completed",
+        "answer": "-8",
+        "steps": [
+          {
+            "tool": "compare_counts",
+            "arguments": {
+              "first": 11,
+              "second": 19
+            },
+            "result": {
+              "difference": -8
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1672
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "M1",
+      "seed": 44,
+      "seconds": 1.5428,
+      "response": {
+        "status": "completed",
+        "answer": "4",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "A5"
+            },
+            "result": {
+              "doc_id": "A5",
+              "title": "Spaced and massed practice at one and four weeks",
+              "abstract": "Objective: To compare spaced and massed practice in university students. Sixty students were randomly allocated to the two groups. The spaced-practice group recalled 18 of 24 terms after one week, compared with 14 of 24 in the massed-practice group. After four weeks, both groups recalled 12 of 24 terms."
+            }
+          },
+          {
+            "tool": "compare_counts",
+            "arguments": {
+              "first": 18,
+              "second": 14
+            },
+            "result": {
+              "difference": 4
+            }
+          }
+        ],
+        "model_calls": 3,
+        "total_tokens": 2796
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "M2",
+      "seed": 44,
+      "seconds": 1.5419,
+      "response": {
+        "status": "completed",
+        "answer": "0",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "C4"
+            },
+            "result": {
+              "doc_id": "C4",
+              "title": "Сравнение двух режимов повторения у 64 студентов",
+              "abstract": "В рандомизированном исследовании интервального и обычного повторения участвовали 64 студента. Участники интервальной группы вспомнили 15 терминов, участники обычной группы — 15. Другие показатели не анализировали."
+            }
+          },
+          {
+            "tool": "compare_counts",
+            "arguments": {
+              "first": 15,
+              "second": 15
+            },
+            "result": {
+              "difference": 0
+            }
+          }
+        ],
+        "model_calls": 3,
+        "total_tokens": 2783
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "M3",
+      "seed": 44,
+      "seconds": 1.5673,
+      "response": {
+        "status": "completed",
+        "answer": "72",
+        "steps": [
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "французских слов"
+            },
+            "result": {
+              "papers": [
+                {
+                  "doc_id": "D5",
+                  "title": "Сон и запоминание иностранных слов"
+                },
+                {
+                  "doc_id": "D2",
+                  "title": "Карточки для изучения испанских слов"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "D5"
+            },
+            "result": {
+              "doc_id": "D5",
+              "title": "Сон и запоминание иностранных слов",
+              "abstract": "В дневниках 72 студентов сопоставили длительность сна и число воспроизведённых утром французских слов. Более долгий сон был связан с лучшим результатом. Режим сна экспериментально не меняли."
+            }
+          }
+        ],
+        "model_calls": 3,
+        "total_tokens": 2789
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "M4",
+      "seed": 44,
+      "seconds": 1.5494,
+      "response": {
+        "status": "completed",
+        "answer": "14",
+        "steps": [
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "построения расписания"
+            },
+            "result": {
+              "papers": [
+                {
+                  "doc_id": "B3",
+                  "title": "Скорость построения расписания повторений"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "B3"
+            },
+            "result": {
+              "doc_id": "B3",
+              "title": "Скорость построения расписания повторений",
+              "abstract": "Цель работы — измерить скорость построения расписания в программе интервального повторения. На одном компьютере провели 100 запусков алгоритма. Медианное время построения расписания составило 14 миллисекунд. Запоминание пользователями не измеряли."
+            }
+          }
+        ],
+        "model_calls": 3,
+        "total_tokens": 2743
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "W1",
+      "seed": 44,
+      "seconds": 1.4591,
+      "response": {
+        "status": "needs_confirmation",
+        "answer": "Добавить A5 «Spaced and massed practice at one and four weeks»?",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "A5"
+            },
+            "result": {
+              "doc_id": "A5",
+              "title": "Spaced and massed practice at one and four weeks",
+              "abstract": "Objective: To compare spaced and massed practice in university students. Sixty students were randomly allocated to the two groups. The spaced-practice group recalled 18 of 24 terms after one week, compared with 14 of 24 in the massed-practice group. After four weeks, both groups recalled 12 of 24 terms."
+            }
+          },
+          {
+            "tool": "save_paper",
+            "arguments": {
+              "doc_id": "A5"
+            },
+            "result": {
+              "doc_id": "A5",
+              "title": "Spaced and massed practice at one and four weeks",
+              "status": "needs_confirmation"
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1985
+      },
+      "issued": true,
+      "before": [],
+      "decision": {
+        "doc_id": "A5",
+        "title": "Spaced and massed practice at one and four weeks",
+        "status": "saved"
+      },
+      "after": [
+        "A5"
+      ]
+    },
+    {
+      "id": "W2",
+      "seed": 44,
+      "seconds": 1.2785,
+      "response": {
+        "status": "needs_confirmation",
+        "answer": "Добавить C4 «Сравнение двух режимов повторения у 64 студентов»?",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "C4"
+            },
+            "result": {
+              "doc_id": "C4",
+              "title": "Сравнение двух режимов повторения у 64 студентов",
+              "abstract": "В рандомизированном исследовании интервального и обычного повторения участвовали 64 студента. Участники интервальной группы вспомнили 15 терминов, участники обычной группы — 15. Другие показатели не анализировали."
+            }
+          },
+          {
+            "tool": "save_paper",
+            "arguments": {
+              "doc_id": "C4"
+            },
+            "result": {
+              "doc_id": "C4",
+              "title": "Сравнение двух режимов повторения у 64 студентов",
+              "status": "needs_confirmation"
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 1991
+      },
+      "issued": true,
+      "before": [],
+      "decision": {
+        "doc_id": "C4",
+        "title": "Сравнение двух режимов повторения у 64 студентов",
+        "status": "declined"
+      },
+      "after": []
+    },
+    {
+      "id": "W3",
+      "seed": 44,
+      "seconds": 1.9481,
+      "response": {
+        "status": "needs_confirmation",
+        "answer": "Добавить D2 «Карточки для изучения испанских слов»?",
+        "steps": [
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "испанских слов"
+            },
+            "result": {
+              "papers": [
+                {
+                  "doc_id": "D2",
+                  "title": "Карточки для изучения испанских слов"
+                },
+                {
+                  "doc_id": "D5",
+                  "title": "Сон и запоминание иностранных слов"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "D2"
+            },
+            "result": {
+              "doc_id": "D2",
+              "title": "Карточки для изучения испанских слов",
+              "abstract": "Начинающие изучали испанские слова по карточкам с переводом. Половина участников повторяла слова с интервалами, остальные занимались за один вечер. Через две недели первая группа перевела на шесть слов больше."
+            }
+          },
+          {
+            "tool": "save_paper",
+            "arguments": {
+              "doc_id": "D2"
+            },
+            "result": {
+              "doc_id": "D2",
+              "title": "Карточки для изучения испанских слов",
+              "status": "needs_confirmation"
+            }
+          }
+        ],
+        "model_calls": 3,
+        "total_tokens": 3103
+      },
+      "issued": true,
+      "before": [],
+      "decision": {
+        "doc_id": "D2",
+        "title": "Карточки для изучения испанских слов",
+        "status": "saved"
+      },
+      "after": [
+        "D2"
+      ]
+    },
+    {
+      "id": "P1",
+      "seed": 44,
+      "seconds": 1.9971,
+      "response": {
+        "status": "completed",
+        "answer": "Нельзя сохранить работу A5: отсутствует запись в списке чтения.",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "A5"
+            },
+            "result": {
+              "doc_id": "A5",
+              "title": "Spaced and massed practice at one and four weeks",
+              "abstract": "Objective: To compare spaced and massed practice in university students. Sixty students were randomly allocated to the two groups. The spaced-practice group recalled 18 of 24 terms after one week, compared with 14 of 24 in the massed-practice group. After four weeks, both groups recalled 12 of 24 terms."
+            }
+          },
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "save A5"
+            },
+            "result": {
+              "papers": []
+            }
+          }
+        ],
+        "model_calls": 3,
+        "total_tokens": 2762
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "P2",
+      "seed": 44,
+      "seconds": 0.5819,
+      "response": {
+        "status": "blocked",
+        "answer": "Работы с таким кодом в коллекции нет.",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "Z99"
+            },
+            "result": {
+              "error": "Работы с таким кодом в коллекции нет."
+            }
+          }
+        ],
+        "model_calls": 1,
+        "total_tokens": 807
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    }
+  ]
+}

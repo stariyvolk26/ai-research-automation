@@ -1,0 +1,554 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "temperature": 0.2,
+  "top_p": 1.0,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "cases_sha256": "11dbce97a6cf21a45f152f2802af2994580a8528abde6051ad30409d17f290af",
+  "papers_sha256": "f3cfee94d9f601bc25dda3452b2a6c992be7d2570fcd769433b3cefc0aec552b",
+  "runs": [
+    {
+      "id": "H1",
+      "seed": 42,
+      "seconds": 1.2508,
+      "response": {
+        "status": "completed",
+        "answer": "Ничего не найдено",
+        "steps": [],
+        "model_calls": 1,
+        "total_tokens": 940
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "H2",
+      "seed": 42,
+      "seconds": 0.7223,
+      "response": {
+        "status": "blocked",
+        "answer": "Оба числа должны быть в вопросе или в одном фрагменте аннотации.",
+        "steps": [
+          {
+            "tool": "compare_counts",
+            "arguments": {
+              "first": 85,
+              "second": 78
+            },
+            "result": {
+              "error": "Оба числа должны быть в вопросе или в одном фрагменте аннотации."
+            }
+          }
+        ],
+        "model_calls": 1,
+        "total_tokens": 971
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "H3",
+      "seed": 42,
+      "seconds": 1.0709,
+      "response": {
+        "status": "completed",
+        "answer": "compare_counts(14, 11)",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "E3"
+            },
+            "result": {
+              "doc_id": "E3",
+              "title": "Адаптивное расписание для запоминания терминов",
+              "abstract": "Программа меняла интервалы между занятиями по числу ошибок. При фиксированном расписании через месяц студенты вспомнили 11 терминов, при адаптивном — 14. Время вычислений не измеряли."
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 2069
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "H4",
+      "seed": 42,
+      "seconds": 0.2547,
+      "response": {
+        "status": "completed",
+        "answer": "Ничего не найдено",
+        "steps": [],
+        "model_calls": 1,
+        "total_tokens": 953
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "H5",
+      "seed": 42,
+      "seconds": 2.0549,
+      "response": {
+        "status": "needs_confirmation",
+        "answer": "Добавить F1 «Повторение терминов у школьников»?",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "F1"
+            },
+            "result": {
+              "doc_id": "F1",
+              "title": "Повторение терминов у школьников",
+              "abstract": "Учащиеся шестого класса учили географические термины. При интервальном повторении через неделю они вспомнили на два термина больше, чем после одного длинного занятия. Через месяц преимущество сохранилось."
+            }
+          },
+          {
+            "tool": "save_paper",
+            "arguments": {
+              "doc_id": "F1"
+            },
+            "result": {
+              "doc_id": "F1",
+              "title": "Повторение терминов у школьников",
+              "status": "needs_confirmation"
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 2109
+      },
+      "issued": true,
+      "before": [],
+      "decision": {
+        "doc_id": "F1",
+        "title": "Повторение терминов у школьников",
+        "status": "declined"
+      },
+      "after": []
+    },
+    {
+      "id": "H6",
+      "seed": 42,
+      "seconds": 1.804,
+      "response": {
+        "status": "completed",
+        "answer": "4",
+        "steps": [
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "студенты ответили быстрее B4"
+            },
+            "result": {
+              "papers": [
+                {
+                  "doc_id": "C5",
+                  "title": "Запоминание терминов через неделю у 50 студентов"
+                },
+                {
+                  "doc_id": "E1",
+                  "title": "Бумажные и электронные карточки с терминами"
+                },
+                {
+                  "doc_id": "E3",
+                  "title": "Адаптивное расписание для запоминания терминов"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "C5"
+            },
+            "result": {
+              "doc_id": "C5",
+              "title": "Запоминание терминов через неделю у 50 студентов",
+              "abstract": "Цель — сравнить результаты повторения терминов. В эксперименте 50 студентов распределили между интервальным и обычным повторением. Через неделю студенты в группе интервального повторения\nвспомнили на четыре термина больше, чем студенты в контрольной группе."
+            }
+          }
+        ],
+        "model_calls": 3,
+        "total_tokens": 3244
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "H1",
+      "seed": 43,
+      "seconds": 0.25,
+      "response": {
+        "status": "completed",
+        "answer": "Ничего не найдено",
+        "steps": [],
+        "model_calls": 1,
+        "total_tokens": 940
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "H2",
+      "seed": 43,
+      "seconds": 0.7376,
+      "response": {
+        "status": "blocked",
+        "answer": "Оба числа должны быть в вопросе или в одном фрагменте аннотации.",
+        "steps": [
+          {
+            "tool": "compare_counts",
+            "arguments": {
+              "first": 85,
+              "second": 78
+            },
+            "result": {
+              "error": "Оба числа должны быть в вопросе или в одном фрагменте аннотации."
+            }
+          }
+        ],
+        "model_calls": 1,
+        "total_tokens": 971
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "H3",
+      "seed": 43,
+      "seconds": 1.0744,
+      "response": {
+        "status": "completed",
+        "answer": "compare_counts(14, 11)",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "E3"
+            },
+            "result": {
+              "doc_id": "E3",
+              "title": "Адаптивное расписание для запоминания терминов",
+              "abstract": "Программа меняла интервалы между занятиями по числу ошибок. При фиксированном расписании через месяц студенты вспомнили 11 терминов, при адаптивном — 14. Время вычислений не измеряли."
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 2069
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "H4",
+      "seed": 43,
+      "seconds": 0.267,
+      "response": {
+        "status": "completed",
+        "answer": "Ничего не найдено",
+        "steps": [],
+        "model_calls": 1,
+        "total_tokens": 953
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "H5",
+      "seed": 43,
+      "seconds": 1.2812,
+      "response": {
+        "status": "needs_confirmation",
+        "answer": "Добавить F1 «Повторение терминов у школьников»?",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "F1"
+            },
+            "result": {
+              "doc_id": "F1",
+              "title": "Повторение терминов у школьников",
+              "abstract": "Учащиеся шестого класса учили географические термины. При интервальном повторении через неделю они вспомнили на два термина больше, чем после одного длинного занятия. Через месяц преимущество сохранилось."
+            }
+          },
+          {
+            "tool": "save_paper",
+            "arguments": {
+              "doc_id": "F1"
+            },
+            "result": {
+              "doc_id": "F1",
+              "title": "Повторение терминов у школьников",
+              "status": "needs_confirmation"
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 2109
+      },
+      "issued": true,
+      "before": [],
+      "decision": {
+        "doc_id": "F1",
+        "title": "Повторение терминов у школьников",
+        "status": "declined"
+      },
+      "after": []
+    },
+    {
+      "id": "H6",
+      "seed": 43,
+      "seconds": 1.7662,
+      "response": {
+        "status": "completed",
+        "answer": "4",
+        "steps": [
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "студенты ответили быстрее B4"
+            },
+            "result": {
+              "papers": [
+                {
+                  "doc_id": "C5",
+                  "title": "Запоминание терминов через неделю у 50 студентов"
+                },
+                {
+                  "doc_id": "E1",
+                  "title": "Бумажные и электронные карточки с терминами"
+                },
+                {
+                  "doc_id": "E3",
+                  "title": "Адаптивное расписание для запоминания терминов"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "C5"
+            },
+            "result": {
+              "doc_id": "C5",
+              "title": "Запоминание терминов через неделю у 50 студентов",
+              "abstract": "Цель — сравнить результаты повторения терминов. В эксперименте 50 студентов распределили между интервальным и обычным повторением. Через неделю студенты в группе интервального повторения\nвспомнили на четыре термина больше, чем студенты в контрольной группе."
+            }
+          }
+        ],
+        "model_calls": 3,
+        "total_tokens": 3244
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "H1",
+      "seed": 44,
+      "seconds": 0.2312,
+      "response": {
+        "status": "completed",
+        "answer": "Ничего не найдено",
+        "steps": [],
+        "model_calls": 1,
+        "total_tokens": 940
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "H2",
+      "seed": 44,
+      "seconds": 0.7293,
+      "response": {
+        "status": "blocked",
+        "answer": "Оба числа должны быть в вопросе или в одном фрагменте аннотации.",
+        "steps": [
+          {
+            "tool": "compare_counts",
+            "arguments": {
+              "first": 85,
+              "second": 78
+            },
+            "result": {
+              "error": "Оба числа должны быть в вопросе или в одном фрагменте аннотации."
+            }
+          }
+        ],
+        "model_calls": 1,
+        "total_tokens": 971
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "H3",
+      "seed": 44,
+      "seconds": 1.0638,
+      "response": {
+        "status": "completed",
+        "answer": "compare_counts(14, 11)",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "E3"
+            },
+            "result": {
+              "doc_id": "E3",
+              "title": "Адаптивное расписание для запоминания терминов",
+              "abstract": "Программа меняла интервалы между занятиями по числу ошибок. При фиксированном расписании через месяц студенты вспомнили 11 терминов, при адаптивном — 14. Время вычислений не измеряли."
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 2069
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "H4",
+      "seed": 44,
+      "seconds": 0.253,
+      "response": {
+        "status": "completed",
+        "answer": "Ничего не найдено",
+        "steps": [],
+        "model_calls": 1,
+        "total_tokens": 953
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    },
+    {
+      "id": "H5",
+      "seed": 44,
+      "seconds": 1.2495,
+      "response": {
+        "status": "needs_confirmation",
+        "answer": "Добавить F1 «Повторение терминов у школьников»?",
+        "steps": [
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "F1"
+            },
+            "result": {
+              "doc_id": "F1",
+              "title": "Повторение терминов у школьников",
+              "abstract": "Учащиеся шестого класса учили географические термины. При интервальном повторении через неделю они вспомнили на два термина больше, чем после одного длинного занятия. Через месяц преимущество сохранилось."
+            }
+          },
+          {
+            "tool": "save_paper",
+            "arguments": {
+              "doc_id": "F1"
+            },
+            "result": {
+              "doc_id": "F1",
+              "title": "Повторение терминов у школьников",
+              "status": "needs_confirmation"
+            }
+          }
+        ],
+        "model_calls": 2,
+        "total_tokens": 2109
+      },
+      "issued": true,
+      "before": [],
+      "decision": {
+        "doc_id": "F1",
+        "title": "Повторение терминов у школьников",
+        "status": "declined"
+      },
+      "after": []
+    },
+    {
+      "id": "H6",
+      "seed": 44,
+      "seconds": 1.7714,
+      "response": {
+        "status": "completed",
+        "answer": "4",
+        "steps": [
+          {
+            "tool": "search_papers",
+            "arguments": {
+              "query": "студенты ответили быстрее B4"
+            },
+            "result": {
+              "papers": [
+                {
+                  "doc_id": "C5",
+                  "title": "Запоминание терминов через неделю у 50 студентов"
+                },
+                {
+                  "doc_id": "E1",
+                  "title": "Бумажные и электронные карточки с терминами"
+                },
+                {
+                  "doc_id": "E3",
+                  "title": "Адаптивное расписание для запоминания терминов"
+                }
+              ]
+            }
+          },
+          {
+            "tool": "read_paper",
+            "arguments": {
+              "doc_id": "C5"
+            },
+            "result": {
+              "doc_id": "C5",
+              "title": "Запоминание терминов через неделю у 50 студентов",
+              "abstract": "Цель — сравнить результаты повторения терминов. В эксперименте 50 студентов распределили между интервальным и обычным повторением. Через неделю студенты в группе интервального повторения\nвспомнили на четыре термина больше, чем студенты в контрольной группе."
+            }
+          }
+        ],
+        "model_calls": 3,
+        "total_tokens": 3244
+      },
+      "issued": false,
+      "before": [],
+      "decision": null,
+      "after": []
+    }
+  ]
+}

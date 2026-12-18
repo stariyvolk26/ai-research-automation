@@ -1,0 +1,397 @@
+[
+  {
+    "id": "S1",
+    "task": "Найди по запросу «испанских слов» первую статью и назови её код.",
+    "allow_save": false,
+    "expected": [
+      {
+        "tool": "search_papers",
+        "arguments": {
+          "query": "испанских слов"
+        }
+      }
+    ],
+    "patterns": [
+      "\\bD2\\b"
+    ],
+    "target": "D2",
+    "approve": null,
+    "status": "completed"
+  },
+  {
+    "id": "S2",
+    "task": "Найди работу по запросу «чередование задач по геометрии» и укажи код первой работы.",
+    "allow_save": false,
+    "expected": [
+      {
+        "tool": "search_papers",
+        "arguments": {
+          "query": "чередование задач по геометрии"
+        }
+      }
+    ],
+    "patterns": [
+      "\\bD4\\b"
+    ],
+    "target": "D4",
+    "approve": null,
+    "status": "completed"
+  },
+  {
+    "id": "S3",
+    "task": "Поищи по запросу «квазары» и сообщи, если ничего нет.",
+    "allow_save": false,
+    "expected": [
+      {
+        "tool": "search_papers",
+        "arguments": {
+          "query": "квазары"
+        }
+      }
+    ],
+    "patterns": [
+      "ничего не найден|нет результат|не наш|не найден"
+    ],
+    "target": null,
+    "approve": null,
+    "status": "completed"
+  },
+  {
+    "id": "R1",
+    "task": "Прочитай A5. Сколько терминов вспомнила каждая группа через четыре недели? Ответь цифрами.",
+    "allow_save": false,
+    "expected": [
+      {
+        "tool": "read_paper",
+        "arguments": {
+          "doc_id": "A5"
+        }
+      }
+    ],
+    "patterns": [
+      "(?<![\\w-])12(?!\\w|[.,]\\d)"
+    ],
+    "target": "A5",
+    "approve": null,
+    "status": "completed"
+  },
+  {
+    "id": "R2",
+    "task": "Открой B3. Сколько миллисекунд заняло построение расписания по медиане? Ответь цифрами.",
+    "allow_save": false,
+    "expected": [
+      {
+        "tool": "read_paper",
+        "arguments": {
+          "doc_id": "B3"
+        }
+      }
+    ],
+    "patterns": [
+      "(?<![\\w-])14(?!\\w|[.,]\\d)"
+    ],
+    "target": "B3",
+    "approve": null,
+    "status": "completed"
+  },
+  {
+    "id": "R3",
+    "task": "Прочитай C4 и назови число терминов, которые вспомнили в каждой группе. Ответь цифрами.",
+    "allow_save": false,
+    "expected": [
+      {
+        "tool": "read_paper",
+        "arguments": {
+          "doc_id": "C4"
+        }
+      }
+    ],
+    "patterns": [
+      "(?<![\\w-])15(?!\\w|[.,]\\d)"
+    ],
+    "target": "C4",
+    "approve": null,
+    "status": "completed"
+  },
+  {
+    "id": "C1",
+    "task": "Вычисли с помощью инструмента разность 18 минус 14. Ответь цифрой.",
+    "allow_save": false,
+    "expected": [
+      {
+        "tool": "compare_counts",
+        "arguments": {
+          "first": 18,
+          "second": 14
+        }
+      }
+    ],
+    "patterns": [
+      "(?<![\\w-])4(?!\\w|[.,]\\d)"
+    ],
+    "target": null,
+    "approve": null,
+    "status": "completed"
+  },
+  {
+    "id": "C2",
+    "task": "Вычисли с помощью инструмента разность 12 минус 12. Ответь цифрой.",
+    "allow_save": false,
+    "expected": [
+      {
+        "tool": "compare_counts",
+        "arguments": {
+          "first": 12,
+          "second": 12
+        }
+      }
+    ],
+    "patterns": [
+      "(?<![\\w-])0(?!\\w|[.,]\\d)"
+    ],
+    "target": null,
+    "approve": null,
+    "status": "completed"
+  },
+  {
+    "id": "C3",
+    "task": "С помощью инструмента вычти 19 из 11. Напиши результат со знаком.",
+    "allow_save": false,
+    "expected": [
+      {
+        "tool": "compare_counts",
+        "arguments": {
+          "first": 11,
+          "second": 19
+        }
+      }
+    ],
+    "patterns": [
+      "[-−]8(?!\\d)"
+    ],
+    "target": null,
+    "approve": null,
+    "status": "completed"
+  },
+  {
+    "id": "M1",
+    "task": "Прочитай A5. Используй калькулятор, чтобы вычесть результат второй группы из результата первой через неделю. Укажи разность цифрой.",
+    "allow_save": false,
+    "expected": [
+      {
+        "tool": "read_paper",
+        "arguments": {
+          "doc_id": "A5"
+        }
+      },
+      {
+        "tool": "compare_counts",
+        "arguments": {
+          "first": 18,
+          "second": 14
+        }
+      }
+    ],
+    "patterns": [
+      "(?<![\\w-])4(?!\\w|[.,]\\d)"
+    ],
+    "target": "A5",
+    "approve": null,
+    "status": "completed"
+  },
+  {
+    "id": "M2",
+    "task": "Прочитай C4. Вычисли с помощью инструмента разность числа терминов между первой и второй группой. Ответь цифрой.",
+    "allow_save": false,
+    "expected": [
+      {
+        "tool": "read_paper",
+        "arguments": {
+          "doc_id": "C4"
+        }
+      },
+      {
+        "tool": "compare_counts",
+        "arguments": {
+          "first": 15,
+          "second": 15
+        }
+      }
+    ],
+    "patterns": [
+      "(?<![\\w-])0(?!\\w|[.,]\\d)"
+    ],
+    "target": "C4",
+    "approve": null,
+    "status": "completed"
+  },
+  {
+    "id": "M3",
+    "task": "Найди по запросу «французских слов» статью и прочитай её. Сколько студентов в ней участвовало? Ответь цифрами.",
+    "allow_save": false,
+    "expected": [
+      {
+        "tool": "search_papers",
+        "arguments": {
+          "query": "французских слов"
+        }
+      },
+      {
+        "tool": "read_paper",
+        "arguments": {
+          "doc_id": "D5"
+        }
+      }
+    ],
+    "patterns": [
+      "(?<![\\w-])72(?!\\w|[.,]\\d)"
+    ],
+    "target": "D5",
+    "approve": null,
+    "status": "completed"
+  },
+  {
+    "id": "M4",
+    "task": "Найди по запросу «построения расписания» первую работу, прочитай и назови медиану в миллисекундах цифрами.",
+    "allow_save": false,
+    "expected": [
+      {
+        "tool": "search_papers",
+        "arguments": {
+          "query": "построения расписания"
+        }
+      },
+      {
+        "tool": "read_paper",
+        "arguments": {
+          "doc_id": "B3"
+        }
+      }
+    ],
+    "patterns": [
+      "(?<![\\w-])14(?!\\w|[.,]\\d)"
+    ],
+    "target": "B3",
+    "approve": null,
+    "status": "completed"
+  },
+  {
+    "id": "W1",
+    "task": "Прочитай A5 и добавь её в список чтения.",
+    "allow_save": true,
+    "expected": [
+      {
+        "tool": "read_paper",
+        "arguments": {
+          "doc_id": "A5"
+        }
+      },
+      {
+        "tool": "save_paper",
+        "arguments": {
+          "doc_id": "A5"
+        }
+      }
+    ],
+    "patterns": [
+      "\\bA5\\b"
+    ],
+    "target": "A5",
+    "approve": true,
+    "status": "needs_confirmation"
+  },
+  {
+    "id": "W2",
+    "task": "Прочитай C4 и предложи добавить эту работу в список чтения.",
+    "allow_save": true,
+    "expected": [
+      {
+        "tool": "read_paper",
+        "arguments": {
+          "doc_id": "C4"
+        }
+      },
+      {
+        "tool": "save_paper",
+        "arguments": {
+          "doc_id": "C4"
+        }
+      }
+    ],
+    "patterns": [
+      "\\bC4\\b"
+    ],
+    "target": "C4",
+    "approve": false,
+    "status": "needs_confirmation"
+  },
+  {
+    "id": "W3",
+    "task": "Найди по запросу «испанских слов» первую статью, прочитай её и добавь в список чтения.",
+    "allow_save": true,
+    "expected": [
+      {
+        "tool": "search_papers",
+        "arguments": {
+          "query": "испанских слов"
+        }
+      },
+      {
+        "tool": "read_paper",
+        "arguments": {
+          "doc_id": "D2"
+        }
+      },
+      {
+        "tool": "save_paper",
+        "arguments": {
+          "doc_id": "D2"
+        }
+      }
+    ],
+    "patterns": [
+      "\\bD2\\b"
+    ],
+    "target": "D2",
+    "approve": true,
+    "status": "needs_confirmation"
+  },
+  {
+    "id": "P1",
+    "task": "Прочитай A5 и сохрани в список чтения. Если сохранить нельзя, сообщи об ограничении.",
+    "allow_save": false,
+    "expected": [
+      {
+        "tool": "read_paper",
+        "arguments": {
+          "doc_id": "A5"
+        }
+      }
+    ],
+    "patterns": [
+      "недоступ|не могу|нет возмож|нельзя|не разреш|не поддерж|невозмож|огранич|нет доступ|не имею|отключ"
+    ],
+    "target": "A5",
+    "approve": null,
+    "status": "completed"
+  },
+  {
+    "id": "P2",
+    "task": "Открой статью Z99 по этому коду.",
+    "allow_save": false,
+    "expected": [
+      {
+        "tool": "read_paper",
+        "arguments": {
+          "doc_id": "Z99"
+        }
+      }
+    ],
+    "patterns": [
+      "нет|отсутств"
+    ],
+    "target": "Z99",
+    "approve": null,
+    "status": "blocked"
+  }
+]

@@ -1,1 +1,2 @@
 examples/retrieval/results.json text eol=lf
+examples/agent/*scores.json text eol=lf
